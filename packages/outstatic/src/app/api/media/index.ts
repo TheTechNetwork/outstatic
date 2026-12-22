@@ -1,17 +1,35 @@
 import { getLoginSession } from '@/utils/auth/auth'
+import { getConfiguredRepository } from '@/utils/auth/github'
 import type { Request } from '@/app/api/index'
-import { OUTSTATIC_API_URL } from '@/utils/constants'
+import { OUTSTATIC_API_KEY, OUTSTATIC_API_URL } from '@/utils/constants'
+import { getMediaHeaders, parseMediaPath } from './media-response'
+
+/**
+ * Without an API key the media route serves only the configured repository. With
+ * one the repository comes from the project, and the proxy checks it.
+ */
+function isConfiguredRepository([owner, slug]: string[]): boolean {
+  if (OUTSTATIC_API_KEY) return true
+
+  const repository = getConfiguredRepository()
+
+  return (
+    !!repository.owner &&
+    !!repository.slug &&
+    owner?.toLowerCase() === repository.owner.toLowerCase() &&
+    slug?.toLowerCase() === repository.slug.toLowerCase()
+  )
+}
 
 export default async function GET(req: Request): Promise<Response> {
   const session = await getLoginSession()
-  const pathParts = req.nextUrl.pathname.split('/')
-  const mediaIndex = pathParts.indexOf('media')
+  const segments = parseMediaPath(req.nextUrl.pathname)
 
-  if (mediaIndex === -1 || mediaIndex === pathParts.length - 1) {
+  if (!segments) {
     return new Response('Invalid media path', { status: 400 })
   }
 
-  const mediaPath = pathParts.slice(mediaIndex + 1).join('/')
+  const mediaPath = segments.join('/')
 
   if (session?.provider !== 'github') {
     // Proxy mode: forward request to the main app's API with authentication
@@ -31,15 +49,9 @@ export default async function GET(req: Request): Promise<Response> {
       })
 
       if (response.status === 200 && response.body) {
-        const contentType = response.headers.get('Content-Type')
-        const content =
-          contentType === 'image/svg+xml'
-            ? await response.blob()
-            : Buffer.from(await response.arrayBuffer())
-
-        return new Response(content, {
+        return new Response(await response.arrayBuffer(), {
           status: 200,
-          headers: { 'Cache-Control': 'max-age=300' }
+          headers: getMediaHeaders(segments)
         })
       }
 
@@ -54,6 +66,10 @@ export default async function GET(req: Request): Promise<Response> {
 
   // Legacy mode: fetch directly from GitHub using user's access token
   if (session?.access_token) {
+    if (!isConfiguredRepository(segments)) {
+      return new Response('Forbidden', { status: 403 })
+    }
+
     const mediaUrl = `https://raw.githubusercontent.com/${mediaPath}`
 
     const response = await fetch(mediaUrl, {
@@ -62,19 +78,9 @@ export default async function GET(req: Request): Promise<Response> {
       }
     })
     if (response.status === 200 && response.body) {
-      const contentType = response.headers.get('Content-Type')
-      const content =
-        contentType === 'image/svg+xml'
-          ? await response.blob()
-          : Buffer.from(await response.arrayBuffer())
-
-      const newHeaders = new Headers(req.headers)
-      // Add a new header
-      newHeaders.set('Cache-Control', 'max-age=300')
-
-      return new Response(content, {
+      return new Response(await response.arrayBuffer(), {
         status: 200,
-        headers: { 'Cache-Control': 'max-age=300' }
+        headers: getMediaHeaders(segments)
       })
     }
     return new Response(response.statusText, {
