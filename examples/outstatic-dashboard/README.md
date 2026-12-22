@@ -152,15 +152,15 @@ Creating or regenerating this key requires an active or trialing Outstatic Pro s
 
 Configure direct GitHub OAuth access with your own app.
 
-| Variable            | Required | Description                                                     |
-| ------------------- | -------- | --------------------------------------------------------------- |
-| `OST_GITHUB_ID`     | Yes      | GitHub OAuth app client ID                                      |
-| `OST_GITHUB_SECRET` | Yes      | GitHub OAuth app client secret                                  |
-| `OST_REPO_SLUG`     | Optional | Repository name where content is stored                         |
-| `OST_REPO_BRANCH`   | Optional | Branch where content is saved. Defaults to `main`               |
-| `OST_REPO_OWNER`    | Optional | GitHub owner or organization. Defaults to the logged-in user    |
-| `OST_CONTENT_PATH`  | Optional | Folder where content is stored. Defaults to `outstatic/content` |
-| `OST_MONOREPO_PATH` | Optional | Path to the app inside a monorepo, for example `apps/web`       |
+| Variable            | Required | Description                                                                 |
+| ------------------- | -------- | --------------------------------------------------------------------------- |
+| `OST_GITHUB_ID`     | Yes      | GitHub OAuth app client ID                                                  |
+| `OST_GITHUB_SECRET` | Yes      | GitHub OAuth app client secret                                              |
+| `OST_REPO_SLUG`     | Optional | Repository name where content is stored                                     |
+| `OST_REPO_BRANCH`   | Optional | Branch where content is saved. Defaults to `main`                           |
+| `OST_REPO_OWNER`    | Yes      | GitHub owner or organization. Defaults to `VERCEL_GIT_REPO_OWNER` on Vercel |
+| `OST_CONTENT_PATH`  | Optional | Folder where content is stored. Defaults to `outstatic/content`             |
+| `OST_MONOREPO_PATH` | Optional | Path to the app inside a monorepo, for example `apps/web`                   |
 
 ## Using Outstatic with any static framework
 

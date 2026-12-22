@@ -19,7 +19,7 @@ Update your `tsconfig.json` :
 
 Many users encounter login issues due to either missing the correct environment variables or lacking the necessary permissions for a repository.
 
-If you're using Outstatic with a GitHub repository you don't own, ensure you've set the `OST_REPO_OWNER` environment variable to the repository's owner.
+Make sure the `OST_REPO_OWNER` environment variable is set to the repository's owner (your username, or the organization's name). On Vercel it defaults to `VERCEL_GIT_REPO_OWNER`. Without an owner, GitHub login is disabled and you'll see a "repository is not configured" error.
 
 For repositories you own, ensure the `OST_REPO_SLUG` environment variable reflects the correct repository name. Remember, the repository name shouldn't include the username. For instance, use `outstatic` instead of `avitorio/outstatic` for the `OST_REPO_SLUG`.
 

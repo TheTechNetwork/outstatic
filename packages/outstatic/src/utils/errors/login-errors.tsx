@@ -28,6 +28,13 @@ const loginErrors = {
       .
     </>
   ),
+  'repository-not-configured': (
+    <>
+      Login is disabled until the repository is configured. <br />
+      Set <code>OST_REPO_OWNER</code> and <code>OST_REPO_SLUG</code> in your
+      environment variables, then restart your server.
+    </>
+  ),
   redirect_uri_mismatch: (
     <>
       The redirect_uri MUST match the registered callback URL for this

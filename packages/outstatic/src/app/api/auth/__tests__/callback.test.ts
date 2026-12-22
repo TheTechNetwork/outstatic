@@ -27,7 +27,6 @@ type CallbackRouteSetup = {
   getAccessTokenMock: jest.Mock
   fetchGitHubUserMock: jest.Mock
   checkCollaboratorMock: jest.Mock
-  checkCollaboratorWithRepoMock: jest.Mock
 }
 
 async function setupCallbackRoute(
@@ -39,6 +38,10 @@ async function setupCallbackRoute(
   resetEnv({
     OST_BASE_PATH: '',
     OUTSTATIC_API_URL: 'https://outstatic.com/api',
+    OST_REPO_OWNER: 'acme',
+    OST_REPO_SLUG: 'blog',
+    VERCEL_GIT_REPO_OWNER: undefined,
+    VERCEL_GIT_REPO_SLUG: undefined,
     ...envOverrides
   })
 
@@ -59,7 +62,8 @@ async function setupCallbackRoute(
     getAccessToken: jest.fn(),
     fetchGitHubUser: jest.fn(),
     checkCollaborator: jest.fn(),
-    checkCollaboratorWithRepo: jest.fn()
+    getConfiguredRepository: jest.requireActual('@/utils/auth/github')
+      .getConfiguredRepository
   }))
 
   const { default: callbackRoute } = await import('../callback')
@@ -74,9 +78,7 @@ async function setupCallbackRoute(
     getAccessTokenMock: githubModule.getAccessToken as unknown as jest.Mock,
     fetchGitHubUserMock: githubModule.fetchGitHubUser as unknown as jest.Mock,
     checkCollaboratorMock:
-      githubModule.checkCollaborator as unknown as jest.Mock,
-    checkCollaboratorWithRepoMock:
-      githubModule.checkCollaboratorWithRepo as unknown as jest.Mock
+      githubModule.checkCollaborator as unknown as jest.Mock
   }
 }
 
@@ -302,6 +304,12 @@ describe('/api/outstatic/callback', () => {
       )
     )
 
+    expect(checkCollaboratorMock).toHaveBeenCalledWith(
+      'github-access-token',
+      'gh-user',
+      'acme',
+      'blog'
+    )
     expect(response.status).toBe(307)
     expect(response.headers.get('set-cookie')).toContain(
       `${GITHUB_OAUTH_STATE_COOKIE_NAME}=`
@@ -354,6 +362,80 @@ describe('/api/outstatic/callback', () => {
       'https://self-host.dev/outstatic?error=not-collaborator'
     )
     expect(setLoginSessionMock).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['owner', { OST_REPO_OWNER: undefined }],
+    ['slug', { OST_REPO_SLUG: undefined }]
+  ])(
+    'refuses login without a pro key when the repository %s is missing',
+    async (_, env) => {
+      const {
+        callbackRoute,
+        setLoginSessionMock,
+        getAccessTokenMock,
+        fetchGitHubUserMock,
+        checkCollaboratorMock
+      } = await setupCallbackRoute({ OUTSTATIC_API_KEY: undefined, ...env })
+
+      getAccessTokenMock.mockResolvedValue({
+        access_token: 'github-access-token',
+        expires_in: 3600_000
+      })
+      fetchGitHubUserMock.mockResolvedValue({
+        login: 'gh-user',
+        email: 'github@example.com'
+      })
+      checkCollaboratorMock.mockResolvedValue(false)
+
+      const response = await callbackRoute(
+        createGithubCallbackRequest(
+          'https://self-host.dev/api/outstatic/callback?code=abc'
+        )
+      )
+
+      expect(getLocationHeader(response)).toBe(
+        'https://self-host.dev/outstatic?error=repository-not-configured'
+      )
+      expect(setLoginSessionMock).not.toHaveBeenCalled()
+    }
+  )
+
+  it("checks collaborators against Vercel's repository owner when OST_REPO_OWNER is unset", async () => {
+    const {
+      callbackRoute,
+      getAccessTokenMock,
+      fetchGitHubUserMock,
+      checkCollaboratorMock
+    } = await setupCallbackRoute({
+      OUTSTATIC_API_KEY: undefined,
+      OST_REPO_OWNER: undefined,
+      VERCEL_GIT_REPO_OWNER: 'vercel-owner'
+    })
+
+    getAccessTokenMock.mockResolvedValue({
+      access_token: 'github-access-token',
+      expires_in: 3600_000
+    })
+    fetchGitHubUserMock.mockResolvedValue({
+      login: 'gh-user',
+      email: 'github@example.com'
+    })
+    checkCollaboratorMock.mockResolvedValue(true)
+
+    const response = await callbackRoute(
+      createGithubCallbackRequest(
+        'https://self-host.dev/api/outstatic/callback?code=abc'
+      )
+    )
+
+    expect(getLocationHeader(response)).toBe('https://self-host.dev/outstatic')
+    expect(checkCollaboratorMock).toHaveBeenCalledWith(
+      'github-access-token',
+      'gh-user',
+      'vercel-owner',
+      'blog'
+    )
   })
 
   it('creates magic-link session for validated non-collaborators with pro key', async () => {
@@ -411,7 +493,7 @@ describe('/api/outstatic/callback', () => {
       setLoginSessionMock,
       getAccessTokenMock,
       fetchGitHubUserMock,
-      checkCollaboratorWithRepoMock
+      checkCollaboratorMock
     } = await setupCallbackRoute({
       OUTSTATIC_API_KEY: 'pro-key'
     })
@@ -426,7 +508,7 @@ describe('/api/outstatic/callback', () => {
       email: 'github@example.com',
       avatar_url: ''
     })
-    checkCollaboratorWithRepoMock.mockResolvedValue(false)
+    checkCollaboratorMock.mockResolvedValue(false)
 
     const response = await callbackRoute(
       createGithubCallbackRequest(
@@ -495,7 +577,7 @@ describe('/api/outstatic/callback', () => {
       callbackRoute,
       getAccessTokenMock,
       fetchGitHubUserMock,
-      checkCollaboratorWithRepoMock
+      checkCollaboratorMock
     } = await setupCallbackRoute({
       OUTSTATIC_API_KEY: 'pro-key'
     })
@@ -510,7 +592,7 @@ describe('/api/outstatic/callback', () => {
       email: 'github@example.com',
       avatar_url: ''
     })
-    checkCollaboratorWithRepoMock.mockResolvedValue(false)
+    checkCollaboratorMock.mockResolvedValue(false)
 
     const response = await callbackRoute(
       createGithubCallbackRequest(
@@ -568,7 +650,7 @@ describe('/api/outstatic/callback', () => {
       callbackRoute,
       getAccessTokenMock,
       fetchGitHubUserMock,
-      checkCollaboratorWithRepoMock
+      checkCollaboratorMock
     } = await setupCallbackRoute({
       OUTSTATIC_API_KEY: 'pro-key'
     })
@@ -583,7 +665,7 @@ describe('/api/outstatic/callback', () => {
       email: 'github@example.com',
       avatar_url: ''
     })
-    checkCollaboratorWithRepoMock.mockResolvedValue(false)
+    checkCollaboratorMock.mockResolvedValue(false)
 
     const response = await callbackRoute(
       createGithubCallbackRequest(

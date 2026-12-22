@@ -20,13 +20,15 @@ OUTSTATIC_API_KEY=your_api_key_here
 OST_REPO_SLUG=THE_REPOSITORY_SLUG
 # If empty AND on Vercel, this will default to VERCEL_GIT_REPO_SLUG
 
+# OST_REPO_OWNER, the user or organization that owns the repository
+# (Ex: for avitorio/outstatic, OST_REPO_OWNER=avitorio)
+OST_REPO_OWNER=THE_REPOSITORY_OWNER
+# If empty AND on Vercel, this will default to VERCEL_GIT_REPO_OWNER
+
 # OPTIONAL Environment variables
 
 # Main branch of the project. If empty, this will default to 'main'
 OST_REPO_BRANCH=main
-
-# Repository owner or organization. If empty, logged in GitHub username is used.
-OST_REPO_OWNER=myusername
 
 # Where content is saved. Defaults to outstatic/content if empty.
 OST_CONTENT_PATH=outstatic/content
@@ -48,6 +50,8 @@ OST_TOKEN_SECRET=A_32CHAR_RANDOM_STRING_FOR_YOUR_TOKEN_SECRET
 ```
 
 **Good to know**: To get your repository slug we first try fetching the `OST_REPO_SLUG` environment variable. If that is empty, we try `VERCEL_GIT_REPO_SLUG`, which is one of Vercel's default environment variables. If both are empty, you'll get a warning saying you need to add `OST_REPO_SLUG` to your environment variables.\
+\
+**Repository owner**: With GitHub OAuth, only collaborators on `OST_REPO_OWNER/OST_REPO_SLUG` can log in. If `OST_REPO_OWNER` is empty we use `VERCEL_GIT_REPO_OWNER`. If neither is set, login is disabled until you add `OST_REPO_OWNER`.\
 \
 **Authentication mode**: Free self-hosted installations use their own GitHub OAuth app with `OST_GITHUB_ID` and `OST_GITHUB_SECRET`. Outstatic Pro workspaces can instead use one `OUTSTATIC_API_KEY` to unlock AI Completions, Member Management, Google Social Login and Email Sign-In, Automatic Content Setup, and managed relay authentication. Creating or regenerating an Outstatic API key requires an active or trialing Pro subscription.
 If you use relay auth, configure your Callback Origins on the project's API Keys page so login callbacks return to your self-hosted `/api/outstatic/callback` route.

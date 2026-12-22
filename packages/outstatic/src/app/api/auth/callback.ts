@@ -8,7 +8,7 @@ import {
   getAccessToken,
   fetchGitHubUser,
   checkCollaborator,
-  checkCollaboratorWithRepo
+  getConfiguredRepository
 } from '@/utils/auth/github'
 import {
   COOKIE_SETTINGS,
@@ -216,29 +216,16 @@ export default async function GET(request: NextRequest) {
       // Fetch project info from SaaS to get repo owner/slug
       const projectInfo = await fetchProjectInfo()
 
-      // Determine which repo to check collaborator status against
-      const repoOwner =
-        projectInfo?.repoOwner || process.env.OST_REPO_OWNER || ''
-      const repoSlug =
-        projectInfo?.repoSlug ||
-        process.env.OST_REPO_SLUG ||
-        process.env.VERCEL_GIT_REPO_SLUG ||
-        ''
+      const configuredRepository = getConfiguredRepository()
+      const repoOwner = projectInfo?.repoOwner || configuredRepository.owner
+      const repoSlug = projectInfo?.repoSlug || configuredRepository.slug
 
-      // Check if user is a collaborator on the repository
-      let isCollaborator: boolean
-      if (projectInfo) {
-        // Use project info from SaaS
-        isCollaborator = await checkCollaboratorWithRepo(
-          access_token,
-          login,
-          repoOwner,
-          repoSlug
-        )
-      } else {
-        // Fall back to env var based check
-        isCollaborator = await checkCollaborator(access_token, login)
-      }
+      const isCollaborator = await checkCollaborator(
+        access_token,
+        login,
+        repoOwner,
+        repoSlug
+      )
 
       if (isCollaborator) {
         // Collaborators get full permissions and use GitHub provider
@@ -274,8 +261,13 @@ export default async function GET(request: NextRequest) {
 
       // Not a collaborator - validate against SaaS to check project membership
       if (!OUTSTATIC_API_KEY) {
-        const redirectUrl = `${origin}${basePath}/outstatic?error=not-collaborator`
-        return redirectAndClearGithubOAuthState(redirectUrl)
+        const error =
+          repoOwner && repoSlug
+            ? 'not-collaborator'
+            : 'repository-not-configured'
+        return redirectAndClearGithubOAuthState(
+          `${dashboardUrl}?error=${error}`
+        )
       }
 
       const apiBase = OUTSTATIC_API_URL?.endsWith('/')

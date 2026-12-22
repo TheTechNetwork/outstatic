@@ -143,7 +143,11 @@ export async function Outstatic({
   ])
 
   const resolvedRepoOwner =
-    projectInfo?.repoOwner || repoOwner || process.env.OST_REPO_OWNER || ''
+    projectInfo?.repoOwner ||
+    repoOwner ||
+    process.env.OST_REPO_OWNER ||
+    process.env.VERCEL_GIT_REPO_OWNER ||
+    ''
   const resolvedRepoSlug =
     projectInfo?.repoSlug ||
     repoSlug ||
