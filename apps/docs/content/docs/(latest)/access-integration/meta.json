@@ -1,0 +1,16 @@
+{
+  "title": "Access & Integration",
+  "defaultOpen": true,
+  "collapsible": false,
+  "pages": [
+    "projects",
+    "api-keys",
+    "roles",
+    "fetching-data",
+    "github-apps-authentication",
+    "setting-up-github-authentication",
+    "environment-variables",
+    "commit-messages",
+    "type-generation"
+  ]
+}

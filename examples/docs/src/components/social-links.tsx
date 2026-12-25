@@ -2,8 +2,6 @@ import Link from 'next/link'
 import { ThemeToggle } from './theme-toggle'
 import { Button } from './ui/button'
 
-// import { Container } from './styles';
-
 const SocialLinks = () => {
   return (
     <div className="flex gap-x-2 items-center">
@@ -31,7 +29,7 @@ const SocialLinks = () => {
       </Button>
       <Button asChild variant="ghost" size="icon">
         <a
-          href="https://x.com/outstatic"
+          href="https://x.com/AndreVitorio"
           target="_blank"
           aria-label="X.com"
           rel="noreferrer"

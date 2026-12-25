@@ -1,13 +1,22 @@
-import { TOKEN_NAME } from '@/utils/auth/auth-cookies'
-import { cookies } from 'next/headers'
-import { NextRequest, NextResponse } from 'next/server'
+import { clearLoginSession } from '@/utils/auth/auth'
+import { NextRequest } from 'next/server'
 
-export default async function GET(req: NextRequest) {
-  cookies().set(TOKEN_NAME, '', {
-    maxAge: -1,
-    path: '/'
-  })
+function isSameOriginRequest(req: NextRequest) {
+  const origin = req.headers.get('origin')
+  if (!origin) return false
 
-  const homeUrl = new URL(process.env.OST_BASE_PATH || '/', req.url)
-  return NextResponse.redirect(homeUrl)
+  try {
+    return new URL(origin).origin === new URL(req.url).origin
+  } catch {
+    return false
+  }
+}
+
+export default async function POST(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return Response.json({ error: 'invalid-origin' }, { status: 403 })
+  }
+
+  await clearLoginSession()
+  return new Response(null, { status: 204 })
 }

@@ -1,258 +1,365 @@
 {
-  "commit": "c3b70e8ae6e6cd917fe3ccef23996720afb6ad9e",
-  "generated": "2024-03-19T02:57:32.877Z",
+  "commit": "",
+  "generated": "Sat, 12 Dec 2026 12:49:27 GMT",
   "metadata": [
     {
       "__outstatic": {
-        "commit": "3bbf1f134c75554e5c13021122ec22f45cc34718",
-        "hash": "4022666034",
-        "path": "/outstatic/content/docs/introduction.md"
+        "commit": "",
+        "hash": "46280039",
+        "path": "content/docs/(latest)/(getting-started)/deploy-a-starter-outstatic-website-on-vercel.mdx"
+      },
+      "collection": "(getting-started)",
+      "description": "",
+      "slug": "deploy-a-starter-outstatic-website-on-vercelx",
+      "title": "Deploy a website on Vercel"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "944924126",
+        "path": "content/docs/(latest)/(getting-started)/deploy-a-starter-outstatic-website-on-vercel-with-github-oauth.mdx"
+      },
+      "collection": "(getting-started)",
+      "description": "",
+      "slug": "deploy-a-starter-outstatic-website-on-vercel-with-github-oauthx",
+      "title": "Deploy a starter Outstatic website on Vercel with GitHub OAuth"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "3516294598",
+        "path": "content/docs/(latest)/(getting-started)/deploy-an-outstatic-project-on-vercel.mdx"
+      },
+      "collection": "(getting-started)",
+      "description": "",
+      "slug": "deploy-an-outstatic-project-on-vercelx",
+      "title": "Deploy an Outstatic project on Vercel"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "740861048",
+        "path": "content/docs/(latest)/(getting-started)/generate-api-keys-for-vercel-projects.mdx"
+      },
+      "collection": "(getting-started)",
+      "description": "",
+      "slug": "generate-api-keys-for-vercel-projectsx",
+      "title": "Generate API keys for Vercel projects"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "1874610060",
+        "path": "content/docs/(latest)/(getting-started)/index.mdx"
       },
       "author": {
         "name": "Andre Vitorio",
         "picture": "https://avatars.githubusercontent.com/u/1417109?v=4"
       },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "",
-      "publishedAt": "2023-05-26T17:50:55.000Z",
-      "slug": "introduction",
-      "status": "published",
-      "title": "Introduction"
-    },
-    {
-      "__outstatic": {
-        "commit": "d284432c4f249abdc1b70341c757a5fef958f7ae",
-        "hash": "233056259",
-        "path": "/outstatic/content/docs/github-applications.md"
-      },
-      "author": {
-        "name": "Anthony Quéré",
-        "picture": "https://avatars.githubusercontent.com/u/47711333?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "",
-      "publishedAt": "2023-08-04T21:00:00.000Z",
-      "slug": "github-application",
-      "status": "draft",
-      "title": "GitHub Application"
-    },
-    {
-      "__outstatic": {
-        "commit": "22650aab8e1fa8241dd7756b1bf90fd79342969d",
-        "hash": "3223339599",
-        "path": "/outstatic/content/docs/fetching-data.md"
-      },
-      "author": {
-        "name": "Jakob Heuser",
-        "picture": "https://avatars.githubusercontent.com/u/1795?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "",
-      "publishedAt": "2023-07-25T12:28:25.000Z",
-      "slug": "fetching-data",
-      "status": "published",
-      "title": "Fetching data"
-    },
-    {
-      "__outstatic": {
-        "commit": "baab0613ec7117304e95b6dbdcd0d84fbab2c45a",
-        "hash": "2166371953",
-        "path": "/outstatic/content/docs/local-development.md"
-      },
-      "author": {
-        "name": "leplay",
-        "picture": "https://avatars.githubusercontent.com/u/284475?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "",
-      "publishedAt": "2023-09-23T08:42:29.464Z",
-      "slug": "local-development",
-      "status": "published",
-      "title": "Local Development"
-    },
-    {
-      "__outstatic": {
-        "commit": "819d30ab3c7f2796b94bd8fd21e936f7a988b07e",
-        "hash": "3670638841",
-        "path": "outstatic/content/docs/using-with-next-js-12.md"
-      },
-      "author": {
-        "name": "Andre Vitorio",
-        "picture": "https://avatars.githubusercontent.com/u/1417109?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "",
-      "publishedAt": "2023-09-12T11:50:07.653Z",
-      "slug": "using-with-next-js-12",
-      "status": "published",
-      "title": "Using with Next.js 12"
-    },
-    {
-      "__outstatic": {
-        "commit": "8eab69c7c7ae74a8a974448363eb28df8f5ee535",
-        "hash": "1038937038",
-        "path": "outstatic/content/docs/the-content-editor.md"
-      },
-      "author": {
-        "name": "Andre Vitorio",
-        "picture": "https://avatars.githubusercontent.com/u/1417109?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "Learn how the Outstatic Content Editor works.",
-      "publishedAt": "2022-10-26T12:26:38.000Z",
-      "slug": "the-content-editor",
-      "status": "published",
-      "title": "The content editor"
-    },
-    {
-      "__outstatic": {
-        "commit": "bbdd4ea46504b696b0af71adafc8bbf6b2e4b809",
-        "hash": "85927068",
-        "path": "outstatic/content/docs/migrating-to-v1.md"
-      },
-      "author": {
-        "name": "Andre Vitorio",
-        "picture": "https://avatars.githubusercontent.com/u/1417109?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "Migrating Outstatic to >v1.0.0",
-      "publishedAt": "2023-11-11T18:59:51.912Z",
-      "slug": "migrating-to-v1",
-      "status": "published",
-      "title": "Migrating to v1"
-    },
-    {
-      "__outstatic": {
-        "commit": "cdd3b81cdc002ee9f57b53f0f46bff42bbf79d19",
-        "hash": "3433676299",
-        "path": "outstatic/content/docs/faqs.md"
-      },
-      "author": {
-        "name": "Andre Vitorio",
-        "picture": "https://avatars.githubusercontent.com/u/1417109?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "",
-      "publishedAt": "2023-11-20T13:07:51.000Z",
-      "slug": "faqs",
-      "status": "published",
-      "title": "FAQs"
-    },
-    {
-      "__outstatic": {
-        "commit": "28229851a2eed6b7d565c7e96de476bc6c0795ed",
-        "hash": "3687552268",
-        "path": "outstatic/content/docs/github-apps-authentication.md"
-      },
-      "author": {
-        "name": "Anthony Quéré",
-        "picture": "https://avatars.githubusercontent.com/u/47711333?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "",
-      "publishedAt": "2023-11-26T22:00:00.000Z",
-      "slug": "github-apps-authentication",
-      "status": "published",
-      "title": "GitHub Apps Authentication"
-    },
-    {
-      "__outstatic": {
-        "commit": "111f3c49a77c3bad8cb20d1a3bae7e22c39317cb",
-        "hash": "259082607",
-        "path": "outstatic/content/docs/custom-fields.md"
-      },
-      "author": {
-        "name": "Andre Vitorio",
-        "picture": "https://avatars.githubusercontent.com/u/1417109?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "",
-      "publishedAt": "2024-03-06T20:01:41.000Z",
-      "slug": "custom-fields",
-      "status": "published",
-      "title": "Custom Fields"
-    },
-    {
-      "__outstatic": {
-        "commit": "d82734a2f01415b553d15d1a46dfd9d334868ee5",
-        "hash": "2170562214",
-        "path": "outstatic/content/menus/docs-menu.md"
-      },
-      "author": {
-        "name": "Andre Vitorio",
-        "picture": "https://avatars.githubusercontent.com/u/1417109?v=4"
-      },
-      "collection": "menus",
-      "coverImage": "",
-      "description": "",
-      "publishedAt": "2024-03-16T15:18:37.000Z",
-      "slug": "docs-menu",
-      "status": "published",
-      "title": "Docs Menu"
-    },
-    {
-      "__outstatic": {
-        "commit": "ba23a4a5a0350d09830a754d96718dc7d11d392e",
-        "hash": "76324923",
-        "path": "outstatic/content/docs/environment-variables.md"
-      },
-      "author": {
-        "name": "Andre Vitorio",
-        "picture": "https://avatars.githubusercontent.com/u/1417109?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
-      "description": "",
-      "publishedAt": "2024-03-18T12:36:25.000Z",
-      "slug": "environment-variables",
-      "status": "published",
-      "title": "Environment Variables"
-    },
-    {
-      "__outstatic": {
-        "commit": "c3b70e8ae6e6cd917fe3ccef23996720afb6ad9e",
-        "hash": "1579231575",
-        "path": "outstatic/content/docs/getting-started.md"
-      },
-      "author": {
-        "name": "Andre Vitorio",
-        "picture": "https://avatars.githubusercontent.com/u/1417109?v=4"
-      },
-      "collection": "docs",
+      "collection": "(getting-started)",
       "coverImage": "",
       "description": "Get started with Outstatic",
-      "publishedAt": "2024-03-18T18:34:15.000Z",
+      "publishedAt": "2026-02-20T03:00:00.000Z",
       "slug": "getting-started",
       "status": "published",
       "title": "Getting started"
     },
     {
       "__outstatic": {
-        "commit": "111f3c49a77c3bad8cb20d1a3bae7e22c39317cb",
-        "hash": "259082607",
-        "path": "outstatic/content/docs/custom-fields.md"
+        "commit": "",
+        "hash": "2536682937",
+        "path": "content/docs/(latest)/(getting-started)/getting-started-with-next-js.mdx"
       },
-      "author": {
-        "name": "Andre Vitorio",
-        "picture": "https://avatars.githubusercontent.com/u/1417109?v=4"
-      },
-      "collection": "docs",
-      "coverImage": "",
+      "collection": "(getting-started)",
       "description": "",
-      "publishedAt": "2024-03-06T20:01:41.000Z",
-      "slug": "custom-fields",
-      "status": "published",
+      "slug": "getting-started-with-next-jsx",
+      "title": "Add Outstatic to Next.js"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "3130345356",
+        "path": "content/docs/(latest)/(getting-started)/using-outstatic-for-markdown-content.mdx"
+      },
+      "collection": "(getting-started)",
+      "description": "",
+      "slug": "using-outstatic-for-markdown-contentx",
+      "title": "Other frameworks"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "347018111",
+        "path": "content/docs/(latest)/(getting-started)/local-development.mdx"
+      },
+      "collection": "(getting-started)",
+      "description": "",
+      "slug": "local-developmentx",
+      "title": "Local Development"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "3492754816",
+        "path": "content/docs/v1.4/environment-variables.mdx"
+      },
+      "collection": "v1.4",
+      "description": "",
+      "slug": "environment-variablesx",
+      "title": "Environment Variables"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "957074132",
+        "path": "content/docs/v1.4/custom-fields.mdx"
+      },
+      "collection": "v1.4",
+      "description": "",
+      "slug": "custom-fieldsx",
       "title": "Custom Fields"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "2977219377",
+        "path": "content/docs/v1.4/faqs.mdx"
+      },
+      "collection": "v1.4",
+      "description": "",
+      "slug": "faqsx",
+      "title": "FAQs"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "2190859423",
+        "path": "content/docs/v1.4/getting-started.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Get started with Outstatic",
+      "slug": "getting-startedx",
+      "title": "Getting started"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "2569983045",
+        "path": "content/docs/v1.4/fetching-data.mdx"
+      },
+      "collection": "v1.4",
+      "description": "",
+      "slug": "fetching-datax",
+      "title": "Fetching data"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "3338596293",
+        "path": "content/docs/v1.4/github-apps-authentication.mdx"
+      },
+      "collection": "v1.4",
+      "description": "",
+      "slug": "github-apps-authenticationx",
+      "title": "GitHub Apps Authentication"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "2753137394",
+        "path": "content/docs/v1.4/index.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Historical documentation for Outstatic v1.4.",
+      "slug": "indexx",
+      "title": "Outstatic v1.4"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "4031633009",
+        "path": "content/docs/v1.4/migrating-to-v1.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Migrating Outstatic to >v1.0.0",
+      "slug": "migrating-to-v1x",
+      "title": "Migrating to v1"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "2968227078",
+        "path": "content/docs/v1.4/the-content-editor.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Learn how the Outstatic Content Editor works.",
+      "slug": "the-content-editorx",
+      "title": "The content editor"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "168991342",
+        "path": "content/docs/v1.4/introduction.mdx"
+      },
+      "collection": "v1.4",
+      "description": "",
+      "slug": "introductionx",
+      "title": "Introduction"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "2275655902",
+        "path": "content/docs/v1.4/local-development.mdx"
+      },
+      "collection": "v1.4",
+      "description": "",
+      "slug": "local-developmentx",
+      "title": "Local Development"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "3432185159",
+        "path": "content/docs/v1.4/using-with-next-js-12.mdx"
+      },
+      "collection": "v1.4",
+      "description": "",
+      "slug": "using-with-next-js-12x",
+      "title": "Using with Next.js 12"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "1300166730",
+        "path": "/content/docs/v1.4/environment-variables.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Environment variables for an Outstatic v1.4 install, including the GitHub repository slug, branch, content path, and OAuth app credentials.",
+      "slug": "environment-variablesx",
+      "title": "Environment Variables"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "1785025150",
+        "path": "/content/docs/v1.4/custom-fields.mdx"
+      },
+      "collection": "v1.4",
+      "description": "In Outstatic v1.4, add custom fields to a collection from the dashboard and use the generated camel-case ids when you fetch documents.",
+      "slug": "custom-fieldsx",
+      "title": "Custom Fields"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "2775266760",
+        "path": "/content/docs/v1.4/faqs.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Outstatic v1.4 answers: importing a Markdown blog, where files are stored, hosting beyond Vercel, and fixing login or repository access.",
+      "slug": "faqsx",
+      "title": "FAQs"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "945279106",
+        "path": "/content/docs/v1.4/index.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Archived Outstatic v1.4 documentation for sites that have not upgraded, including setup, editing, data fetching, custom fields, and FAQs.",
+      "slug": "indexx",
+      "title": "Outstatic v1.4"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "718348969",
+        "path": "/content/docs/v1.4/fetching-data.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Fetch Outstatic v1.4 collections and documents in Next.js with the built-in helpers, including queries against the generated metadata database.",
+      "slug": "fetching-datax",
+      "title": "Fetching data"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "1139499331",
+        "path": "/content/docs/v1.4/github-apps-authentication.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Create a GitHub App for Outstatic v1.4 and use its client id and secret instead of an OAuth app when you configure dashboard sign-in.",
+      "slug": "github-apps-authenticationx",
+      "title": "GitHub Apps Authentication"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "1999544862",
+        "path": "/content/docs/v1.4/getting-started.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Set up Outstatic v1.4 with a GitHub OAuth app or GitHub App, then deploy the Vercel starter or add Outstatic to an existing Next.js website.",
+      "slug": "getting-startedx",
+      "title": "Getting started"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "2607975446",
+        "path": "/content/docs/v1.4/the-content-editor.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Use the Outstatic v1.4 content editor to write Markdown, style a selection, and insert images or other blocks from the slash command menu.",
+      "slug": "the-content-editorx",
+      "title": "The content editor"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "3514532473",
+        "path": "/content/docs/v1.4/introduction.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Outstatic v1.4 is a Next.js CMS that saves content to GitHub. Learn how documents are stored and what you need before getting started.",
+      "slug": "introductionx",
+      "title": "Introduction"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "1563243965",
+        "path": "/content/docs/v1.4/migrating-to-v1.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Move Outstatic to v1 by removing the pages router routes and adding the App Router dashboard page plus the matching API route handler.",
+      "slug": "migrating-to-v1x",
+      "title": "Migrating to v1"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "1895051141",
+        "path": "/content/docs/v1.4/using-with-next-js-12.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Run Outstatic on Next.js 12 and the pages router by installing a release before v1.0 and adding the dashboard and API routes under pages.",
+      "slug": "using-with-next-js-12x",
+      "title": "Using with Next.js 12"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "3400844226",
+        "path": "/content/docs/v1.4/local-development.mdx"
+      },
+      "collection": "v1.4",
+      "description": "Develop an Outstatic v1.4 site locally after deploying to Vercel by cloning the repo and creating a separate GitHub OAuth app for localhost.",
+      "slug": "local-developmentx",
+      "title": "Local Development"
     }
   ]
 }

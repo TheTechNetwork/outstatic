@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Docs",
+    "slug": "docs",
+    "path": "outstatic/content/docs",
+    "parent": null
+  },
+  {
+    "title": "Menus",
+    "slug": "menus",
+    "path": "outstatic/content/menus",
+    "parent": null
+  },
+  {
+    "title": "V1.4",
+    "slug": "v1.4",
+    "path": "outstatic/content/v1.4",
+    "parent": null
+  }
+]

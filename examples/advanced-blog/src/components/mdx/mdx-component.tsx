@@ -1,9 +1,13 @@
-"use client";
-import { getMDXComponent } from "mdx-bundler/client";
-import Image from "next/image";
-import { ImgHTMLAttributes, useMemo } from "react";
-import { CustomCode, Pre } from "./custom-code";
-import CustomLink from "./custom-link";
+'use client'
+import { getMDXComponent } from 'mdx-bundler/client'
+import Image from 'next/image'
+import { ImgHTMLAttributes, useMemo } from 'react'
+import ApiFetcher from './api-fetcher'
+import Callout from './callout'
+import Counter from './counter'
+import { CustomCode, Pre } from './custom-code'
+import CustomLink from './custom-link'
+import Youtube from './youtube'
 
 const MDXComponentsMap = {
   a: CustomLink,
@@ -13,29 +17,33 @@ const MDXComponentsMap = {
   ),
   pre: Pre,
   code: CustomCode,
-};
+  Callout,
+  Counter,
+  ApiFetcher,
+  Youtube
+}
 
 type MDXComponentProps = {
-  content: string;
-  components?: Record<string, any>;
-};
+  content: string
+  components?: Record<string, any>
+}
 
 export const MDXComponent = ({
   content,
-  components = {},
+  components = {}
 }: MDXComponentProps) => {
-  const Component = useMemo(() => getMDXComponent(content), [content]);
+  const Component = useMemo(() => getMDXComponent(content), [content])
 
   return (
     <Component
       components={
         {
           ...MDXComponentsMap,
-          ...components,
+          ...components
         } as any
       }
     />
-  );
-};
+  )
+}
 
-export default MDXComponent;
+export default MDXComponent

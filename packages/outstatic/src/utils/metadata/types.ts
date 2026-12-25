@@ -1,25 +1,18 @@
-import { OstDocument } from '@/types/public'
+import { OutstaticSchema } from '@/types/public'
 
-export type MetadataSchema<
+export type { OutstaticSchema } from '@/types/public'
+
+export type MetadataType<
   T extends { [key: string]: unknown } = { [key: string]: unknown }
-> = {
+> = Omit<OutstaticSchema<T>, 'content'>[]
+
+export type MetadataSchema = {
   commit: string
   generated: string
-  metadata: Omit<OutstaticSchema<T>, 'content'>[]
+  metadata: MetadataType
 }
 
 export type Projection = Record<string, number> | string[]
-
-export type OutstaticSchema<
-  TSchema extends { [key: string]: unknown } = { [key: string]: unknown }
-> = TSchema &
-  OstDocument & {
-    __outstatic: {
-      hash: string
-      path: string
-      commit: string
-    }
-  }
 
 type SortDeclaration = {
   [key: string]: number
@@ -45,4 +38,94 @@ export type FindAPI<T, P> = {
   first: () => Promise<P>
   /** Return the results as an array, populating additional data from the filesystem as needed */
   toArray: () => Promise<P[]>
+}
+
+export type MediaItem = {
+  __outstatic: {
+    hash: string
+    path: string
+    commit: string
+  }
+  filename: string
+  alt: string
+  publishedAt: string
+  type: string
+  source?: string
+}
+
+export type MediaSchema = {
+  commit: string
+  generated: string
+  media: MediaItem[]
+}
+
+export type MDExtensions = 'md' | 'mdx'
+
+export const mediaCategories = [
+  'image',
+  'document',
+  'video',
+  'audio',
+  'compressed',
+  'code',
+  'font',
+  'spreadsheet'
+] as const
+
+export type MediaCategory = (typeof mediaCategories)[number]
+
+export type MediaSourceConfig = {
+  name: string
+  label: string
+  input: string
+  output: string
+  extensions?: readonly string[]
+  categories?: readonly MediaCategory[]
+  [key: string]: unknown
+}
+
+export type ConfigType = {
+  publicMediaPath?: string
+  repoMediaPath?: string
+  media?: MediaSourceConfig[]
+  mdExtension?: MDExtensions
+  [key: string]: unknown
+}
+
+export const blockPropTypes = [
+  'String',
+  'Text',
+  'Number',
+  'Boolean',
+  'Image',
+  'Select',
+  'Date',
+  'Children'
+] as const
+
+export type BlockPropType = (typeof blockPropTypes)[number]
+
+export type BlockProp = {
+  name: string
+  type: BlockPropType
+  required?: boolean
+  description?: string
+  defaultValue?: string
+  options?: string[]
+}
+
+export type Block = {
+  name: string
+  description?: string
+  keywords?: string[]
+  imports?: string
+  additionalAttributes?: string
+  icon?: string
+  props: BlockProp[]
+}
+
+export type BlocksSchema = {
+  commit: string
+  generated: string
+  blocks: Block[]
 }

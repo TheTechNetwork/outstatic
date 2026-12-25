@@ -1,105 +1,112 @@
 'use client'
 import { OutstaticData } from '@/app'
-import { OutstaticProvider } from '@/context'
-import { useApollo } from '@/utils/apollo'
-import { ApolloProvider } from '@apollo/client'
-import { ReactElement, useEffect, useState } from 'react'
-import FourOhFour from './404'
-import AddCustomField from './add-custom-field'
-import Collections from './collections'
-import EditDocument from './edit-document'
-import List from './list'
+import { AdminHeader } from '@/components/admin-header'
+import { Sidebar } from '@/components/sidebar'
+import { useOutstatic, useLocalData } from '@/utils/hooks/use-outstatic'
+import { useDashboardFavicon } from '@/utils/hooks/use-dashboard-favicon'
+import { useEffect } from 'react'
+import { Router, RouteSkeleton } from '../router'
 import Login from './login'
-import NewCollection from './new-collection'
-import Settings from './settings'
 import Welcome from './welcome'
+import { useGetRepository } from '@/utils/hooks/use-get-repository'
+import Onboarding from './onboarding'
+import { SidebarProvider } from '@/components/ui/shadcn/sidebar'
+import { RootProvider } from './_components/root-provider'
+import RedirectingPage from './redirect'
 
-export type ProviderDataProps = {
-  params: { ost: string[] }
+type OstClientProps = {
   ostData: OutstaticData
+  params: { ost: string[] }
 }
 
-const defaultPages: { [key: string]: ReactElement | undefined } = {
-  settings: <Settings />,
-  collections: undefined
-}
+export const AdminArea = ({ params }: { params: { ost: string[] } }) => {
+  return (
+    <SidebarProvider>
+      <div className="flex h-screen flex-1 flex-col w-full">
+        <div className="flex flex-1 flex-col">
+          <div className="dark:border-border dark:bg-background dark:shadow-primary/10 bg-background z-50 flex h-14 items-center justify-between border-b border-gray-200 px-4 lg:justify-start">
+            <div className="flex w-full flex-1 items-center space-x-8">
+              <div className="flex flex-1">
+                <AdminHeader />
+              </div>
+            </div>
+          </div>
+          <div className="dark:bg-background flex max-h-[calc(100svh-3.5rem)] overflow-hidden bg-gray-50">
+            <div className="flex flex-1">
+              <Sidebar />
+            </div>
 
-export const OstClient = ({ ostData, params }: ProviderDataProps) => {
-  const [pages, setPages] = useState(ostData?.pages || [])
-  const [collections, setCollections] = useState(ostData?.collections || [])
-  const client = useApollo(
-    ostData?.initialApolloState,
-    undefined,
-    ostData?.basePath
+            <div className="dark:bg-background bg-background mx-auto flex w-full flex-col overflow-y-auto">
+              <div className={'flex flex-1 overflow-y-auto'}>
+                <Main params={params} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </SidebarProvider>
   )
-  const [hasChanges, setHasChanges] = useState(false)
+}
+
+export const Main = ({ params }: { params: { ost: string[] } }) => {
+  const { repoSlug, repoOwner, repoBranch, isPending, session } = useOutstatic()
+  const { data: repository } = useGetRepository()
+  const { setData, data, isPending: localPending } = useLocalData()
+  const localRepoBranch = data.repoBranch
+  const sessionLogin = session?.user.login
 
   useEffect(() => {
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (hasChanges) {
-        e.preventDefault()
-        e.returnValue = ''
+    if (repository && !repoBranch && !localRepoBranch) {
+      const defaultBranch = repository.defaultBranchRef?.name
+      if (defaultBranch) {
+        setData({ repoBranch: defaultBranch })
       }
     }
 
-    window.addEventListener('beforeunload', handleBeforeUnload)
-
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload)
+    if (repoSlug && !repoOwner && sessionLogin) {
+      setData({ repoBranch, repoOwner: sessionLogin })
     }
-  }, [hasChanges])
+  }, [
+    repository,
+    repoBranch,
+    localRepoBranch,
+    repoSlug,
+    repoOwner,
+    sessionLogin,
+    setData
+  ])
+
+  return (
+    <>
+      {isPending || localPending ? (
+        <RouteSkeleton params={params} />
+      ) : !repoSlug || !repoOwner ? (
+        <Onboarding />
+      ) : (
+        <Router params={params} />
+      )}
+    </>
+  )
+}
+
+export const OstClient = ({ ostData, params }: OstClientProps) => {
+  useDashboardFavicon()
 
   if (ostData.missingEnvVars) {
     return <Welcome variables={ostData.missingEnvVars} />
   }
 
-  const addPage = (page: string) => {
-    if (pages.includes(page)) return
-    if (collections.includes(page)) return
-    setPages([...pages, page])
-    setCollections([...collections, page])
+  if (params?.ost?.includes('redirect')) {
+    return <RedirectingPage />
   }
 
-  const removePage = (page: string) => {
-    setPages(pages.filter((p) => p !== page))
-    setCollections(collections.filter((p) => p !== page))
-    console.log('removePage', page)
+  if (!ostData?.session) {
+    return <Login basePath={ostData?.basePath} isPro={ostData?.isPro} />
   }
-
-  const { session } = ostData
-
-  if (!session) {
-    return <Login />
-  }
-
-  const slug = params?.ost?.[0] || ''
-  const slug2 = params?.ost?.[1] || ''
-
-  if (slug && !pages.includes(slug)) {
-    return <FourOhFour />
-  }
-
-  const isContent = slug && collections.includes(slug)
 
   return (
-    <OutstaticProvider
-      {...ostData}
-      pages={pages}
-      collections={collections}
-      addPage={addPage}
-      removePage={removePage}
-      hasChanges={hasChanges}
-      setHasChanges={setHasChanges}
-    >
-      <ApolloProvider client={client}>
-        {!slug && <Collections />}
-        {slug2 && isContent && <EditDocument collection={slug} />}
-        {!slug2 && isContent ? <List collection={slug} /> : defaultPages[slug]}
-        {(slug === 'collections' && collections.includes(slug2) && (
-          <AddCustomField collection={slug2} />
-        )) ||
-          (!!slug2 && !isContent && <NewCollection />)}
-      </ApolloProvider>
-    </OutstaticProvider>
+    <RootProvider ostData={ostData}>
+      <AdminArea params={params} />
+    </RootProvider>
   )
 }

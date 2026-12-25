@@ -1,158 +1,114 @@
-import { AdminLayout, DocumentsTable } from '@/components'
-import { Button } from '@/components/ui/button'
-import { useDocumentsQuery } from '@/graphql/generated'
-import { OstDocument } from '@/types/public'
-import useOutstatic from '@/utils/hooks/useOutstatic'
-import { GraphQLError } from 'graphql'
-import matter from 'gray-matter'
+import { AdminLayout } from '@/components/admin-layout'
+import { DocumentsTable } from '@/components/documents-table'
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent
+} from '@/components/ui/shadcn/card'
+import { ListPageSkeleton } from '@/components/skeletons/list-page-skeleton'
+import { Button } from '@/components/ui/shadcn/button'
+import { useGetDocuments } from '@/utils/hooks/use-get-documents'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { singular } from 'pluralize'
-
-type GQLErrorExtended = GraphQLError & { type: string }
+import { usePermissions } from '@/utils/hooks/use-permissions'
+import { useOutstatic } from '@/utils/hooks/use-outstatic'
+import LineBackground from '@/components/ui/outstatic/line-background'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger
+} from '@/components/ui/shadcn/tooltip'
+import { Settings } from 'lucide-react'
 
 type ListProps = {
-  collection: string
+  slug: string
+  title: string
 }
 
-const options = {
-  year: 'numeric' as const,
-  month: 'long' as const,
-  day: 'numeric' as const
-}
+export default function List({ slug, title }: ListProps) {
+  const { data, isPending, error } = useGetDocuments()
+  const { dashboardRoute } = useOutstatic()
+  const { canManageCollections } = usePermissions()
 
-export default function List({ collection }: ListProps) {
-  const router = useRouter()
-
-  const {
-    repoOwner,
-    repoSlug,
-    repoBranch,
-    contentPath,
-    monorepoPath,
-    session
-  } = useOutstatic()
-  const { data, error, loading } = useDocumentsQuery({
-    variables: {
-      owner: repoOwner || session?.user?.login || '',
-      name: repoSlug || '',
-      contentPath:
-        `${repoBranch}:${
-          monorepoPath ? monorepoPath + '/' : ''
-        }${contentPath}/${collection}` || ''
-    },
-    fetchPolicy: 'network-only',
-    onError: ({ graphQLErrors }) => {
-      if (
-        graphQLErrors &&
-        (graphQLErrors?.[0] as GQLErrorExtended)?.type === 'NOT_FOUND'
-      ) {
-        router.push('/api/outstatic/signout')
-        return null
-      }
-      return null
-    }
-  })
-
-  let documents: OstDocument[] = []
-
-  const entries =
-    data?.repository?.object?.__typename === 'Tree' &&
-    data?.repository?.object?.entries
-
-  if (entries) {
-    entries.forEach((document) => {
-      if (document.name.slice(-3) === '.md') {
-        const { data } = matter(
-          document?.object?.__typename === 'Blob' && document?.object?.text
-            ? document?.object?.text
-            : ''
-        )
-
-        const listData = { ...data }
-        delete listData.coverImage
-
-        documents.push({
-          ...(listData as OstDocument),
-          author: listData.author.name || '',
-          publishedAt: new Date(listData.publishedAt).toLocaleDateString(
-            'en-US',
-            options
-          ),
-          slug: document.name.replace('.md', '')
-        })
-      }
-    })
-
-    documents.sort((a, b) => Number(b.publishedAt) - Number(a.publishedAt))
+  // Don't show loading screen if we have an error (auth errors will be handled by session refresh)
+  if ((isPending || data?.documents === null) && !error) {
+    return <ListPageSkeleton title={title} />
   }
 
   return (
-    <AdminLayout
-      error={error}
-      title={collection[0].toUpperCase() + collection.slice(1)}
-    >
-      <div className="mb-8 flex h-12 items-center capitalize">
-        <h1 className="mr-12 text-2xl">{collection}</h1>
-        <Button asChild>
-          <Link href={`/outstatic/${collection}/new`}>
-            New {singular(collection)}
-          </Link>
-        </Button>
+    <AdminLayout title={title}>
+      <div className="mb-4 flex h-12 items-center">
+        <h1 className="mr-4 text-2xl">{title}</h1>
+        <div className="flex gap-2 items-center">
+          <Button size="sm" asChild>
+            <Link href={`${dashboardRoute}/${slug}/new`}>
+              New {singular(title)}
+            </Link>
+          </Button>
+          {canManageCollections ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button asChild size="icon" variant="ghost">
+                  <Link href={`${dashboardRoute}/collections/${slug}`}>
+                    <span className="sr-only">Edit Collection</span>
+                    <Settings className="w-6 h-6" />
+                  </Link>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Edit Collection</p>
+              </TooltipContent>
+            </Tooltip>
+          ) : null}
+        </div>
       </div>
-      {documents.length > 0 && (
-        <div className="relative shadow-md sm:rounded-lg">
-          <DocumentsTable documents={documents} collection={collection} />
+      {data?.documents && data.documents.length > 0 && (
+        <div className="relative sm:rounded-lg">
+          <DocumentsTable key={slug} />
         </div>
       )}
-      {documents.length === 0 && !loading && (
-        <div className="max-w-2xl">
-          <div className="absolute bottom-0 left-0 md:left-64 right-0 md:top-36">
-            <svg
-              fill="none"
-              className="h-full w-full"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="m1555.43 194.147c-100.14 46.518-204.72 78.763-313.64 96.841-78.16 12.972-282.29 0-291.79-143.988-1.58-23.948 1-89.4705 67-127 58-32.9805 115.15-13.36095 142.5 5.5 27.35 18.861 45.02 44.5 54 73 16.37 51.951-9.22 115.124-30.65 161.874-57.09 124.562-177.31 219.357-311.976 246.789-142.617 29.052-292.036-9.369-430.683-41.444-100.166-23.173-196.003-36.724-298.229-15.203-48.046 10.115-94.9295 24.91-139.962 44.112"
-                className="stroke-slate-900"
-                strokeWidth="2"
-              />
-            </svg>
-          </div>
+      {data?.documents && data.documents.length === 0 && !isPending && (
+        <LineBackground>
           <div className="relative">
-            <div className="mb-20 max-w-2xl p-8 px-4 md:p-8 text-black bg-white rounded-lg border border-gray-200 shadow-md prose prose-base">
-              <h3>This collection has no documents yet.</h3>
-              <p>
-                Create your first{' '}
-                <span className="capitalize font-semibold">
-                  {singular(collection)}
-                </span>{' '}
-                by clicking the button below.
-              </p>
+            <Card className="mb-20 max-w-2xl animate-fade-in">
+              <CardHeader>
+                <CardTitle>This collection has no documents yet.</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col w-full gap-4 prose prose-sm dark:prose-invert">
+                <p>
+                  Create your first{' '}
+                  <span className="capitalize font-semibold">
+                    {singular(title)}
+                  </span>{' '}
+                  by clicking the button below.
+                </p>
 
-              <Button asChild>
-                <Link
-                  href={`/outstatic/${collection}/new`}
-                  className="no-underline capitalize"
-                >
-                  New {singular(collection)}
-                </Link>
-              </Button>
-              <p>
-                To learn more about how documents work{' '}
-                <a
-                  href="https://outstatic.com/docs/introduction#whats-a-document"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  click here
-                </a>
-                .
-              </p>
-            </div>
+                <div>
+                  <Button asChild>
+                    <Link
+                      href={`${dashboardRoute}/${slug}/new`}
+                      className="no-underline capitalize"
+                    >
+                      New {singular(title)}
+                    </Link>
+                  </Button>
+                </div>
+                <p className="mt-4">
+                  To learn more about how documents work{' '}
+                  <a
+                    href="https://outstatic.com/docs/introduction#whats-a-document"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    click here
+                  </a>
+                  .
+                </p>
+              </CardContent>
+            </Card>
           </div>
-        </div>
+        </LineBackground>
       )}
     </AdminLayout>
   )

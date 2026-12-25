@@ -1,27 +1,30 @@
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import type { OstDocument } from "outstatic";
+import { Button } from '@/components/ui/button'
+import { ArrowRight } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
 
 type Item = {
-  tags?: { value: string; label: string }[];
-} & OstDocument;
+  slug: string
+  title: string
+  description?: string
+  coverImage?: string
+  tags?: { value: string; label: string }[]
+}
 
 type Props = {
-  collection: string;
-  title?: string;
-  items: Item[];
-  priority?: boolean;
-  viewAll?: boolean;
-};
+  collection: string
+  title?: string
+  items: Item[]
+  priority?: boolean
+  viewAll?: boolean
+}
 
 const ContentGrid = ({
-  title = "More",
+  title = 'More',
   items,
   collection,
   priority = false,
-  viewAll = false,
+  viewAll = false
 }: Props) => {
   return (
     <section id={collection} className="mb-24">
@@ -40,7 +43,7 @@ const ContentGrid = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-6 lg:gap-x-8 gap-y-5 sm:gap-y-6 lg:gap-y-8 mt-4 md:mt-8">
         {items.map((item, id) => (
           <Link key={item.slug} href={`/${collection}/${item.slug}`}>
-            <div className="cursor-pointer border rounded-md md:w-full scale-100 hover:scale-[1.02] active:scale-[0.97] motion-safe:transform-gpu transition duration-100 motion-reduce:hover:scale-100 hover:shadow overflow-hidden h-full">
+            <div className="cursor-pointer border rounded-md md:w-full scale-100 hover:scale-[1.02] active:scale-[0.97] motion-safe:transform-gpu transition duration-100 motion-reduce:hover:scale-100 hover:shadow-xs overflow-hidden h-full">
               <Image
                 src={item.coverImage || `/api/og?title=${item.title}`}
                 alt=""
@@ -83,7 +86,7 @@ const ContentGrid = ({
         </Button>
       ) : null}
     </section>
-  );
-};
+  )
+}
 
-export default ContentGrid;
+export default ContentGrid

@@ -1,4 +1,4 @@
-import { envVars } from '@/utils/envVarsCheck'
+import { envVars } from '@/utils/env-vars-check'
 import { GetServerSideProps, GetServerSidePropsContext } from 'next'
 
 type WelcomeProps = {
@@ -16,7 +16,7 @@ export default function Welcome({ variables }: WelcomeProps) {
   return (
     <>
       <div id="outstatic">
-        <div className="absolute bottom-10 w-full left-0 overflow-hidden z-0 md:-top-10 bg-white">
+        <div className="absolute bottom-10 w-full left-0 overflow-hidden z-0 md:-top-10 bg-background">
           <svg
             width="100%"
             height="100%"
@@ -55,7 +55,7 @@ export default function Welcome({ variables }: WelcomeProps) {
               </g>
             </svg>
           </h1>
-          <div className="mb-20 max-w-2xl p-8 px-4 md:p-8 text-black bg-white rounded-lg border border-gray-200 shadow-md">
+          <div className="mb-20 max-w-2xl p-8 px-4 md:p-8 text-foreground bg-background rounded-lg border border-gray-200 shadow-md">
             <p className="mb-5">
               Before you can access your admin area, make sure the following
               environment variables are set up:
@@ -69,24 +69,6 @@ export default function Welcome({ variables }: WelcomeProps) {
                 </li>
               ))}
             </ul>
-            {!variables.optional.OST_CONTENT_PATH && (
-              <p className="mb-5 p-2 bg-blue-100 rounded">
-                Optional variable{' '}
-                <span className="font-semibold">OST_CONTENT_PATH</span> defines
-                where your content is saved.
-                <br />
-                Defaulting to <code>outstatic/content</code>
-              </p>
-            )}
-            {!variables.optional.OST_REPO_OWNER && (
-              <p className="mb-5 p-2 bg-blue-100 rounded">
-                Optional variable{' '}
-                <span className="font-semibold">OST_REPO_OWNER</span> is not
-                set.
-                <br />
-                Defaulting to your GitHub username.
-              </p>
-            )}
             <p>You may need to restart Next.js to apply the changes.</p>
           </div>
         </main>

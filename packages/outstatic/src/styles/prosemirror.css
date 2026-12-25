@@ -1,0 +1,299 @@
+/* Basic editor styles */
+.ProseMirror {
+  outline: none;
+  padding-bottom: 40vh;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  line-height: 1.1;
+}
+
+.ProseMirror h2 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.ProseMirror h3 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 26px;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+}
+
+.ProseMirror p {
+  font-family: 'PT Serif', Arial, Cambria, 'Times New Roman', Times, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 21px;
+  line-height: 1.58;
+  letter-spacing: -0.003em;
+  position: relative;
+}
+
+.ProseMirror *.completing:after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ccc;
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: completing 0.8s linear infinite;
+  position: relative;
+  display: inline-block;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+@keyframes completing {
+  0% {
+    transform: rotate(0deg);
+    opacity: 1;
+  }
+
+  50% {
+    transform: rotate(180deg);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: rotate(360deg);
+    opacity: 0.5;
+  }
+}
+
+.ProseMirror p:first-child:before {
+  color: #adb5bd;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.ProseMirror *.completing.is-empty:before {
+  content: '';
+}
+
+.ProseMirror *.completing.is-empty br {
+  display: none;
+}
+
+.ProseMirror img {
+  max-width: 99%;
+  height: auto;
+  margin: 0;
+  display: inline-block;
+}
+
+.ProseMirror blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid hsl(var(--muted));
+}
+
+.ProseMirror hr {
+  border: none;
+  border-top: 2px solid hsl(var(--muted));
+  margin: 2rem 0;
+}
+
+.ProseMirror a {
+  text-decoration: underline;
+  color: hsl(var(--text-foreground));
+  cursor: pointer;
+  display: inline-block !important;
+}
+
+.ProseMirror pre {
+  font-family: 'JetBrainsMono', monospace;
+}
+
+.ProseMirror code {
+  background-color: #6161611a;
+  font-family: monospace;
+  font-weight: 500;
+}
+
+.ProseMirror code:before,
+.ProseMirror code:after {
+  display: none;
+}
+
+/*!
+  Theme: GitHub Dark Dimmed
+  Description: Dark dimmed theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Colors taken from GitHub's CSS
+*/
+
+.ProseMirror .hljs {
+  color: #adbac7;
+  @apply bg-foreground dark:bg-background;
+}
+
+.ProseMirror .hljs-doctag,
+.ProseMirror .hljs-keyword,
+.ProseMirror .hljs-meta .hljs-keyword,
+.ProseMirror .hljs-template-tag,
+.ProseMirror .hljs-template-variable,
+.ProseMirror .hljs-type,
+.ProseMirror .hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #f47067;
+}
+
+.ProseMirror .hljs-title,
+.ProseMirror .hljs-title.class_,
+.ProseMirror .hljs-title.class_.inherited__,
+.ProseMirror .hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #dcbdfb;
+}
+
+.ProseMirror .hljs-attr,
+.ProseMirror .hljs-attribute,
+.ProseMirror .hljs-literal,
+.ProseMirror .hljs-meta,
+.ProseMirror .hljs-number,
+.ProseMirror .hljs-operator,
+.ProseMirror .hljs-variable,
+.ProseMirror .hljs-selector-attr,
+.ProseMirror .hljs-selector-class,
+.ProseMirror .hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #6cb6ff;
+}
+
+.ProseMirror .hljs-regexp,
+.ProseMirror .hljs-string,
+.ProseMirror .hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #96d0ff;
+}
+
+.ProseMirror .hljs-built_in,
+.ProseMirror .hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #f69d50;
+}
+
+.ProseMirror .hljs-comment,
+.ProseMirror .hljs-code,
+.ProseMirror .hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #768390;
+}
+
+.ProseMirror .hljs-name,
+.ProseMirror .hljs-quote,
+.ProseMirror .hljs-selector-tag,
+.ProseMirror .hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #8ddb8c;
+}
+
+.ProseMirror .hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #adbac7;
+}
+
+.ProseMirror .hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #316dca;
+  font-weight: bold;
+}
+
+.ProseMirror .hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #eac55f;
+}
+
+.ProseMirror .hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #adbac7;
+  font-style: italic;
+}
+
+.ProseMirror .hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #adbac7;
+  font-weight: bold;
+}
+
+.ProseMirror .hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #b4f1b4;
+  background-color: #1b4721;
+}
+
+.ProseMirror .hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #ffd8d3;
+  background-color: #78191b;
+}
+
+.ProseMirror .hljs-char.escape_,
+.ProseMirror .hljs-link,
+.ProseMirror .hljs-params,
+.ProseMirror .hljs-property,
+.ProseMirror .hljs-punctuation,
+.ProseMirror .hljs-tag {
+  /* purposely ignored */
+}
+
+.ProseMirror code:not(:where([data-code-type='code-block'])) {
+  border: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.tippy-box,
+.tippy-content {
+  outline: none;
+  /* TODO: Improve accessibility */
+}
+
+.ProseMirror .image-error {
+  @apply block bg-red-50 border border-red-300 relative w-full h-32 text-base font-normal font-sans;
+}
+
+.ProseMirror .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af;
+  pointer-events: none;
+  height: 0;
+}
+
+.ProseMirror .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af;
+  pointer-events: none;
+  height: 0;
+}
+
+.ProseMirror .outstatic-mdx-block-ui.is-empty::before,
+.ProseMirror .outstatic-mdx-block-ui.is-editor-empty::before {
+  content: none;
+  display: none;
+}
+
+ul[data-type='taskList'] li[data-checked='true'] > div > p {
+  color: #9ca3af;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
