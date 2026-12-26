@@ -48,7 +48,14 @@
     "overrides": {
       "@types/react": "19.0.0",
       "@types/react-dom": "19.0.0",
-      "prosemirror-model": "1.24.1"
+      "prosemirror-model": "1.24.1",
+      "buffer": "npm:@unabandoned/buffer@^6.0.9",
+      "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+      "escodegen": "npm:@unabandoned/escodegen@^2.2.1",
+      "events": "npm:@unabandoned/events@^3.3.8",
+      "readable-stream": "npm:@unabandoned/readable-stream@^4.9.0",
+      "string_decoder": "npm:@unabandoned/string_decoder@^1.4.4",
+      "util": "npm:@unabandoned/util@^0.12.14"
     }
   }
 }
