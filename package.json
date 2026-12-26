@@ -55,7 +55,9 @@
       "events": "npm:@unabandoned/events@^3.3.8",
       "readable-stream": "npm:@unabandoned/readable-stream@^4.9.0",
       "string_decoder": "npm:@unabandoned/string_decoder@^1.4.4",
-      "util": "npm:@unabandoned/util@^0.12.14"
+      "util": "npm:@unabandoned/util@^0.12.14",
+      "debug": "npm:@unabandoned/debug@^5.0.0",
+      "mime-types": "npm:@unabandoned/mime-types@^4.0.0"
     }
   }
 }
