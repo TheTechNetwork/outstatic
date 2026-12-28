@@ -111,7 +111,7 @@ export const useDocumentUpdateEffect = ({
 
       Promise.resolve().then(() => {
         methods.reset(newDocument)
-        editor.commands.setContent(parsedContent)
+        editor.commands.setContent(parsedContent, { emitUpdate: false })
         methods.setFocus('title')
       })
 

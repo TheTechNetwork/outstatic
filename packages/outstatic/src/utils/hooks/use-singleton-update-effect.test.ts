@@ -157,7 +157,10 @@ describe('useSingletonUpdateEffect', () => {
       hero: 'old'
     })
     expect(setSingletonContentPath).toHaveBeenCalledWith('content/_singletons')
-    expect(editor.commands.setContent).toHaveBeenCalledWith('parsed:First body')
+    expect(editor.commands.setContent).toHaveBeenCalledWith(
+      'parsed:First body',
+      { emitUpdate: false }
+    )
     expect(methods.setFocus).toHaveBeenCalledWith('title')
     expect(setShowDelete).toHaveBeenCalledWith(true)
     expect(setExtension).toHaveBeenCalledWith('md')
@@ -184,7 +187,8 @@ describe('useSingletonUpdateEffect', () => {
     })
     expect(setSingletonContentPath).toHaveBeenLastCalledWith('content/site')
     expect(editor.commands.setContent).toHaveBeenLastCalledWith(
-      'parsed:Second body'
+      'parsed:Second body',
+      { emitUpdate: false }
     )
     expect(methods.setFocus).toHaveBeenCalledTimes(2)
     expect(setExtension).toHaveBeenLastCalledWith('mdx')

@@ -192,7 +192,7 @@ export async function POST(request: NextRequest) {
     return Response.json({ url: result.url })
   } catch (error) {
     if (error instanceof ZodError) {
-      const firstError = error.errors[0]
+      const firstError = error.issues[0]
       return Response.json(
         { error: firstError?.message || 'Invalid request data' },
         { status: 400 }

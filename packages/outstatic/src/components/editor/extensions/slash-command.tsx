@@ -1,7 +1,7 @@
 import { Extension, Range } from '@tiptap/core'
 import type { EditorState } from '@tiptap/pm/state'
 import { Editor, ReactRenderer } from '@tiptap/react'
-import Suggestion from '@tiptap/suggestion'
+import Suggestion, { type SuggestionOptions } from '@tiptap/suggestion'
 import { ReactNode, useState } from 'react'
 import tippy, { type Instance as TippyInstance } from 'tippy.js'
 import { BaseCommandList } from '@/components/editor/extensions/slash-command/BaseCommandList'
@@ -62,7 +62,11 @@ export const isSlashCommandAllowed = ({
   return true
 }
 
-const Command = Extension.create({
+type SlashCommandOptions = {
+  suggestion: Omit<SuggestionOptions, 'editor'>
+}
+
+const Command = Extension.create<SlashCommandOptions>({
   name: 'slash-command',
   addOptions() {
     return {
@@ -149,7 +153,7 @@ const renderItems = (onShowUpgradeDialog: UpgradeDialogHandler) => {
   return {
     onStart: (props: {
       editor: Editor
-      clientRect: (() => DOMRect | null) | null
+      clientRect?: (() => DOMRect | null) | null
     }) => {
       component = new ReactRenderer(CommandList, {
         props: {
@@ -177,7 +181,7 @@ const renderItems = (onShowUpgradeDialog: UpgradeDialogHandler) => {
     },
     onUpdate: (props: {
       editor: Editor
-      clientRect: (() => DOMRect | null) | null
+      clientRect?: (() => DOMRect | null) | null
     }) => {
       component?.updateProps({
         ...props,
@@ -201,7 +205,7 @@ const renderItems = (onShowUpgradeDialog: UpgradeDialogHandler) => {
         return true
       }
 
-      return component?.ref?.onKeyDown(props)
+      return component?.ref?.onKeyDown(props) ?? false
     },
     onExit: () => {
       popup?.[0]?.destroy()

@@ -60,7 +60,8 @@ describe('TiptapEditorProps', () => {
       const handled = TiptapEditorProps.handlePaste?.(
         view as any,
         event,
-        null as any
+        null as any,
+        false
       )
 
       expect(handled).toBe(true)
@@ -83,7 +84,8 @@ describe('TiptapEditorProps', () => {
       const handled = TiptapEditorProps.handlePaste?.(
         view as any,
         event,
-        null as any
+        null as any,
+        false
       )
 
       expect(handled).toBe(false)
@@ -101,7 +103,8 @@ describe('TiptapEditorProps', () => {
     const handled = TiptapEditorProps.handlePaste?.(
       view as any,
       event,
-      null as any
+      null as any,
+      false
     )
 
     expect(handled).toBe(false)

@@ -1,4 +1,4 @@
-import { GithubIcon, LinkedinIcon } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from './brand-icons'
 import Link from 'next/link'
 import { BuiltWithOutstatic } from './built-with-outstatic'
 

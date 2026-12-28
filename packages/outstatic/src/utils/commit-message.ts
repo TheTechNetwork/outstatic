@@ -1,12 +1,7 @@
 export type OutstaticCommitScope = 'content' | 'media' | 'config'
 
 export type OutstaticCommitAction =
-  | 'create'
-  | 'update'
-  | 'delete'
-  | 'publish'
-  | 'unpublish'
-  | 'upload'
+  'create' | 'update' | 'delete' | 'publish' | 'unpublish' | 'upload'
 
 export type OutstaticContentStatus = 'draft' | 'published'
 

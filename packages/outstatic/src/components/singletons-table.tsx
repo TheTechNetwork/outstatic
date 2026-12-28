@@ -20,6 +20,8 @@ import { OstDocument } from '@/types/public'
 import { useOutstatic } from '@/utils/hooks/use-outstatic'
 import { useSingletons } from '@/utils/hooks/use-singletons'
 import {
+  documentTableFeatures,
+  type DocumentTableFeatures,
   publishedAtAccessor,
   publishedAtSortingFn,
   statusSortingFn
@@ -33,12 +35,9 @@ import {
   ColumnDef,
   ColumnFiltersState,
   SortingState,
-  VisibilityState,
+  ColumnVisibilityState,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getSortedRowModel,
-  useReactTable
+  useTable
 } from '@tanstack/react-table'
 import cookies from 'js-cookie'
 import { ChevronDown, MoreHorizontal } from 'lucide-react'
@@ -152,11 +151,10 @@ export const SingletonsTable = () => {
 
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
 
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
-    () => {
+  const [columnVisibility, setColumnVisibility] =
+    useState<ColumnVisibilityState>(() => {
       const stored = JSON.parse(cookies.get(COOKIE_KEY) || 'null') as
-        | { value: string }[]
-        | null
+        { value: string }[] | null
       const visible = new Set(
         stored
           ? stored.map((c) => c.value)
@@ -165,28 +163,27 @@ export const SingletonsTable = () => {
       return Object.fromEntries(
         COLUMN_DEFINITIONS.map((c) => [c.id, visible.has(c.id)])
       )
-    }
-  )
+    })
 
-  const persistVisibility = (next: VisibilityState) => {
+  const persistVisibility = (next: ColumnVisibilityState) => {
     const visibleColumns = COLUMN_DEFINITIONS.filter(
       (c) => next[c.id] !== false
     ).map((c) => ({ id: c.id, label: c.label, value: c.id }))
     cookies.set(COOKIE_KEY, JSON.stringify(visibleColumns))
   }
 
-  const columns = useMemo<ColumnDef<SingletonRow>[]>(
+  const columns = useMemo<ColumnDef<DocumentTableFeatures, SingletonRow>[]>(
     () =>
       COLUMN_DEFINITIONS.map(({ id, label }) => ({
         id,
         ...(id === 'publishedAt'
           ? {
               accessorFn: publishedAtAccessor,
-              sortingFn: publishedAtSortingFn
+              sortFn: publishedAtSortingFn
             }
           : { accessorKey: id }),
         enableHiding: true,
-        ...(id === 'status' && { sortingFn: statusSortingFn }),
+        ...(id === 'status' && { sortFn: statusSortingFn }),
         header: ({ column }) => {
           const sorted = column.getIsSorted()
           return (
@@ -233,10 +230,8 @@ export const SingletonsTable = () => {
     []
   )
 
-  // TanStack Table exposes functions that React Compiler deliberately does not
-  // memoize. This table is not passed through a memoized boundary.
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const table = useReactTable({
+  const table = useTable({
+    features: documentTableFeatures,
     data: documents,
     columns,
     state: { sorting, columnVisibility, columnFilters },
@@ -248,10 +243,7 @@ export const SingletonsTable = () => {
         persistVisibility(next)
         return next
       })
-    },
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel()
+    }
   })
 
   const titleColumn = table.getColumn('title')

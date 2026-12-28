@@ -1,3 +1,6 @@
+/**
+ * @jest-environment node
+ */
 import { mockRequests } from '@/mocks/network'
 import { Outstatic } from '.'
 

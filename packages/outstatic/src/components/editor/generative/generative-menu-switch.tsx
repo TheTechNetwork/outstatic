@@ -31,9 +31,9 @@ const GenerativeMenuSwitch = ({
   return (
     <>
       <EditorBubble
-        tippyOptions={{
+        options={{
           placement: open ? 'bottom-start' : 'top',
-          onHidden: () => {
+          onHide: () => {
             onOpenChange(false)
             editor.chain().unsetHighlight().run()
           }

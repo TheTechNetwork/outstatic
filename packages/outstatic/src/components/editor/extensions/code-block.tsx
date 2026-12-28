@@ -45,7 +45,7 @@ const CodeBlock = ({
         </select>
       </div>
       <pre className="text-white bg-foreground dark:bg-background rounded-md p-4 pt-12 border border-gray-600">
-        <NodeViewContent as="code" />
+        <NodeViewContent<'code'> as="code" />
       </pre>
     </NodeViewWrapper>
   )

@@ -11,9 +11,9 @@
     "tailwind.config.js"
   ],
   "compilerOptions": {
-    "baseUrl": ".",
+    "types": ["node", "jest", "@testing-library/jest-dom"],
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     },
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "module": "ESNext",

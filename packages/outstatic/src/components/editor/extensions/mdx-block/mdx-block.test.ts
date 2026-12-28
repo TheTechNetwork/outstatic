@@ -163,7 +163,7 @@ const createEditor = (content: string) =>
         html: false,
         linkify: false
       }),
-      StarterKit,
+      StarterKit.configure({ trailingNode: false }),
       OutstaticMdxBlock,
       MdxBlock.configure({
         lowlight: mdxLowlight
@@ -402,7 +402,7 @@ describe('MdxBlock', () => {
     editor.commands.setTextSelection(1)
 
     const handled = editor.view.someProp('handlePaste', (handler) =>
-      handler(editor.view, event, Slice.empty)
+      handler(editor.view, event, Slice.empty, false)
     )
 
     expect(handled).toBe(true)
@@ -487,21 +487,27 @@ import Tag from '@/components/examples/Tag.astro'`
     expect(editor.storage.markdown.getMarkdown().trim()).toBe(imports)
   })
 
-  it('uses JSX syntax highlighting for MDX import blocks', () => {
+  it('uses JSX syntax highlighting for MDX import blocks', async () => {
     const editor = createEditor("import Callout from '@/components/Callout'")
+    render(createElement(EditorContent, { editor }))
 
-    expect(editor.view.dom.querySelector('.hljs-keyword')?.textContent).toBe(
-      'import'
-    )
+    await waitFor(() => {
+      expect(editor.view.dom.querySelector('.hljs-keyword')?.textContent).toBe(
+        'import'
+      )
+    })
   })
 
-  it('uses XML syntax highlighting for MDX component prop names', () => {
+  it('uses XML syntax highlighting for MDX component prop names', async () => {
     const editor = createEditor('<Callout className="foo" title="Hi" />')
+    render(createElement(EditorContent, { editor }))
 
-    expect(getHighlightedText(editor, '.hljs-attr')).toEqual([
-      'className',
-      'title'
-    ])
+    await waitFor(() => {
+      expect(getHighlightedText(editor, '.hljs-attr')).toEqual([
+        'className',
+        'title'
+      ])
+    })
   })
 
   it('keeps JSX expression internals as XML-mode text in component blocks', () => {
@@ -515,7 +521,7 @@ import Tag from '@/components/examples/Tag.astro'`
           html: false,
           linkify: false
         }),
-        StarterKit,
+        StarterKit.configure({ trailingNode: false }),
         MdxBlock.configure({
           lowlight
         })

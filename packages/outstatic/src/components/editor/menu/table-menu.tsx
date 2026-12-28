@@ -1,4 +1,5 @@
-import { BubbleMenu, Editor } from '@tiptap/react'
+import type { Editor } from '@tiptap/react'
+import { BubbleMenu } from '@tiptap/react/menus'
 import {
   Heading,
   ListX,
@@ -53,14 +54,7 @@ const TableMenu = ({ editor }: TableMenuProps) => {
   }, [editor])
 
   return (
-    <BubbleMenu
-      editor={editor}
-      shouldShow={shouldShow}
-      tippyOptions={{
-        duration: 100,
-        maxWidth: 500
-      }}
-    >
+    <BubbleMenu editor={editor} shouldShow={shouldShow}>
       <div className="flex rounded-md border border-muted bg-background shadow-md transition-all">
         <EditorBubbleButton
           onSelect={() => editor.chain().focus().addColumnBefore().run()}

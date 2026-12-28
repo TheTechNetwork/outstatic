@@ -2,14 +2,8 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  Github,
-  KeyRound,
-  RotateCw
-} from 'lucide-react'
+import { ArrowUpRight, Check, Copy, KeyRound, RotateCw } from 'lucide-react'
+import { GitHubLogoIcon } from '@radix-ui/react-icons'
 import {
   Dialog,
   DialogContent,
@@ -113,7 +107,7 @@ export function GithubOAuthSetupDialog({
             </div>
             <div className="min-w-0">
               <p className="text-foreground flex items-center gap-2 text-sm font-medium">
-                <Github className="h-4 w-4 text-primary" />
+                <GitHubLogoIcon className="h-4 w-4 text-primary" />
                 Create a GitHub OAuth app
               </p>
               <p className="text-muted-foreground mt-1 text-sm">

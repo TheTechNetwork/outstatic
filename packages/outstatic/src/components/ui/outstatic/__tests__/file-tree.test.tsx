@@ -3,7 +3,7 @@ import { Tree } from '../file-tree'
 
 jest.mock('use-resize-observer', () => ({
   __esModule: true,
-  default: () => ({
+  useResizeObserver: () => ({
     ref: jest.fn(),
     width: 320,
     height: 240

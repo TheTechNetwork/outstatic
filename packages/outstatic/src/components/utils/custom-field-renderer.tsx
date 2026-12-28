@@ -221,7 +221,9 @@ const RichTextFieldEditor = ({
       lastValueRef.current = markdown
       onChange(markdown)
     },
-    immediatelyRender: false
+    immediatelyRender: false,
+    // The menus read the current selection and formatting while rendering
+    shouldRerenderOnTransaction: true
   })
 
   useEffect(() => {
@@ -244,7 +246,7 @@ const RichTextFieldEditor = ({
       return
     }
 
-    editor.commands.setContent(nextValue, false)
+    editor.commands.setContent(nextValue, { emitUpdate: false })
     lastValueRef.current = nextValue
   }, [editor, parsedValue])
 

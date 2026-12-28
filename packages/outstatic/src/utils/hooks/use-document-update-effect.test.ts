@@ -207,7 +207,8 @@ describe('useDocumentUpdateEffect', () => {
     )
     expect(editor.commands.setContent).toHaveBeenNthCalledWith(
       1,
-      'parsed:first-doc-content'
+      'parsed:first-doc-content',
+      { emitUpdate: false }
     )
     expect(methods.setFocus).toHaveBeenNthCalledWith(1, 'title')
 
@@ -234,7 +235,8 @@ describe('useDocumentUpdateEffect', () => {
     )
     expect(editor.commands.setContent).toHaveBeenNthCalledWith(
       2,
-      'parsed:second-doc-content'
+      'parsed:second-doc-content',
+      { emitUpdate: false }
     )
     expect(methods.setFocus).toHaveBeenNthCalledWith(2, 'title')
   })

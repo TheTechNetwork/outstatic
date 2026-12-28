@@ -195,9 +195,7 @@ export type NestedArraySubField = BaseArraySubField & {
 }
 
 export type ArraySubField =
-  | PrimitiveArraySubField
-  | ObjectArraySubField
-  | NestedArraySubField
+  PrimitiveArraySubField | ObjectArraySubField | NestedArraySubField
 
 export type ArrayCustomField = BaseCustomField<'Array', 'array'> & {
   itemType: ArrayItemType

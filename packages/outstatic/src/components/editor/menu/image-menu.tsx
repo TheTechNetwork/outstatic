@@ -3,7 +3,7 @@ import { useFileStore } from '@/utils/hooks/use-file-store'
 import { Editor } from '@tiptap/core'
 import { EditorBubbleButton } from '@/components/editor/ui/editor-bubble-button'
 import { LinkSelector } from '@/components/editor/selectors/link-selector'
-import { BubbleMenu } from '@tiptap/react'
+import { BubbleMenu } from '@tiptap/react/menus'
 
 type ImageMenuProps = {
   editor: Editor
@@ -42,14 +42,7 @@ const ImageMenu = ({ editor }: ImageMenuProps) => {
   }
 
   return (
-    <BubbleMenu
-      editor={editor}
-      shouldShow={shouldShow}
-      tippyOptions={{
-        duration: 100,
-        maxWidth: 500
-      }}
-    >
+    <BubbleMenu editor={editor} shouldShow={shouldShow}>
       <div className="flex rounded-md border border-muted bg-background shadow-md transition-all">
         {showAltText && (
           <>

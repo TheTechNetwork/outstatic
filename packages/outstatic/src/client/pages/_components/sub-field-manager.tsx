@@ -217,8 +217,7 @@ export const SubFieldManager = forwardRef<
   const { clearErrors, control, formState, setValue } = useFormContext()
   const [path, setPath] = useState<number[]>([])
   const watchedFields = useWatch({ control, name: 'fields' }) as
-    | SubFieldFormEntry[]
-    | undefined
+    SubFieldFormEntry[] | undefined
   const validPath = useMemo(
     () => getValidPath(watchedFields, path),
     [watchedFields, path]

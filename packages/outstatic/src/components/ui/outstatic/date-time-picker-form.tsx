@@ -67,13 +67,13 @@ export function DateTimePickerForm({
               <PopoverContent className="w-auto p-0">
                 <Calendar
                   captionLayout="dropdown"
-                  fromYear={new Date().getFullYear() - 100}
-                  toYear={new Date().getFullYear() + 10}
+                  startMonth={new Date(new Date().getFullYear() - 100, 0)}
+                  endMonth={new Date(new Date().getFullYear() + 10, 11)}
                   mode="single"
                   selected={selectedDate}
                   defaultMonth={selectedDate ?? new Date()}
                   onSelect={field.onChange}
-                  initialFocus
+                  autoFocus
                 />
                 <div className="p-3 border-t border-border">
                   <TimePicker

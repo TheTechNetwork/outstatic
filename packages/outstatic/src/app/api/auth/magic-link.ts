@@ -67,7 +67,7 @@ export default async function POST(request: NextRequest) {
   } catch (error) {
     // Handle Zod validation errors
     if (error instanceof ZodError) {
-      const firstError = error.errors[0]
+      const firstError = error.issues[0]
       return NextResponse.json(
         { error: firstError?.message || 'Invalid request data' },
         { status: 400 }

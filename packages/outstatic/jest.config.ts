@@ -203,4 +203,29 @@ const config: Config = {
   // watchman: true,
 }
 
-export default createJestConfig(config)
+// These packages are published as ES modules only, so Jest has to compile them.
+const ESM_PACKAGES = [
+  '@tanstack[+/](react-table|table-core|react-store|store)',
+  '@msw',
+  '@mswjs',
+  '@open-draft',
+  'cookie',
+  'jose',
+  'msw',
+  'rettime',
+  'until-async',
+  'headers-polyfill'
+]
+
+export default async () => {
+  const nextConfig = await createJestConfig(config)()
+
+  return {
+    ...nextConfig,
+    transformIgnorePatterns: [
+      `/node_modules/(?!\\.pnpm)(?!(${ESM_PACKAGES.join('|')})/)`,
+      `/node_modules/\\.pnpm/(?!(${ESM_PACKAGES.join('|')})[@+])`,
+      '^.+\\.module\\.(css|sass|scss)$'
+    ]
+  }
+}
