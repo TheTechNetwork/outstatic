@@ -5,7 +5,7 @@ import {
   OUTSTATIC_API_KEY,
   OUTSTATIC_API_URL
 } from '@/utils/constants'
-import { serialize } from 'cookie'
+import { stringifySetCookie } from 'cookie'
 import { NextRequest } from 'next/server'
 
 type LoginErrorCode =
@@ -59,7 +59,9 @@ export default async function GET(request: NextRequest): Promise<Response> {
     const response = Response.json({ url: url.toString() })
     response.headers.append(
       'Set-Cookie',
-      serialize(GITHUB_OAUTH_STATE_COOKIE_NAME, state, {
+      stringifySetCookie({
+        name: GITHUB_OAUTH_STATE_COOKIE_NAME,
+        value: state,
         ...COOKIE_SETTINGS,
         maxAge: GITHUB_OAUTH_STATE_MAX_AGE
       })

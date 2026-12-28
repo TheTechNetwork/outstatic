@@ -2,8 +2,7 @@ import { MAX_AGE } from '@/utils/constants'
 
 export async function getAccessToken(
   code:
-    | { code: string }
-    | { refresh_token: string; grant_type: 'refresh_token' }
+    { code: string } | { refresh_token: string; grant_type: 'refresh_token' }
 ) {
   const request = await fetch('https://github.com/login/oauth/access_token', {
     method: 'POST',

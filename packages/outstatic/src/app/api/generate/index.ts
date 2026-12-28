@@ -16,13 +16,11 @@ export default async function POST(req: Request): Promise<Response> {
   }
 
   // Check if the OPENAI_API_KEY is set, if not return 400
-  if (
-    !(
-      process.env.OPENAI_API_KEY ||
-      process.env.OUTSTATIC_API_KEY ||
-      process.env.AI_GATEWAY_API_KEY
-    )
-  ) {
+  if (!(
+    process.env.OPENAI_API_KEY ||
+    process.env.OUTSTATIC_API_KEY ||
+    process.env.AI_GATEWAY_API_KEY
+  )) {
     return new Response(
       'AI Completion is not configured. Check your .env file.',
       {

@@ -1,8 +1,8 @@
-import { BubbleMenu, isNodeSelection } from '@tiptap/react'
-import { useMemo, useRef, useEffect, forwardRef } from 'react'
-import type { BubbleMenuProps } from '@tiptap/react'
+import { isNodeSelection } from '@tiptap/react'
+import { BubbleMenu, type BubbleMenuProps } from '@tiptap/react/menus'
+import { PluginKey } from '@tiptap/pm/state'
+import { useEffect, useMemo, useRef, forwardRef } from 'react'
 import type { ReactNode } from 'react'
-import type { Instance, Props } from 'tippy.js'
 import { useEditor } from '../editor-context'
 
 export interface EditorBubbleProps extends Omit<BubbleMenuProps, 'editor'> {
@@ -40,38 +40,48 @@ export const shouldShowEditorBubble = ({
   return true
 }
 
+const editorBubbleKey = new PluginKey('editorBubble')
+
 export const EditorBubble = forwardRef<HTMLDivElement, EditorBubbleProps>(
-  ({ children, tippyOptions, ...rest }, ref) => {
+  ({ children, options, ...rest }, ref) => {
     const { editor: currentEditor } = useEditor()
-    const instanceRef = useRef<Instance<Props> | null>(null)
+    const placement = options?.placement
+    const onHide = options?.onHide
 
+    const onHideRef = useRef(onHide)
     useEffect(() => {
-      if (!instanceRef.current || !tippyOptions?.placement) return
+      onHideRef.current = onHide
+    }, [onHide])
 
-      instanceRef.current.setProps({ placement: tippyOptions.placement })
-      instanceRef.current.popperInstance?.update()
-    }, [tippyOptions?.placement])
+    // BubbleMenu dispatches a transaction whenever its options change, and each
+    // transaction renders this component again. An inline onHide would therefore
+    // loop forever, so the options stay the same until the placement changes.
+    const menuOptions = useMemo(
+      () => ({ placement, onHide: () => onHideRef.current?.() }),
+      [placement]
+    )
 
-    const bubbleMenuProps: Omit<EditorBubbleProps, 'children'> = useMemo(() => {
-      return {
-        shouldShow: shouldShowEditorBubble,
-        tippyOptions: {
-          onCreate: (val) => {
-            instanceRef.current = val
-          },
-          moveTransition: 'transform 0.15s ease-out',
-          ...tippyOptions
-        },
-        ...rest
-      }
-    }, [rest, tippyOptions])
+    // Move the open menu when its placement changes
+    useEffect(() => {
+      if (!currentEditor || currentEditor.isDestroyed || !placement) return
+
+      currentEditor.view.dispatch(
+        currentEditor.state.tr.setMeta(editorBubbleKey, 'updatePosition')
+      )
+    }, [currentEditor, placement])
 
     if (!currentEditor) return null
 
     return (
       // We need to add this because of https://github.com/ueberdosis/tiptap/issues/2658
       <div ref={ref}>
-        <BubbleMenu {...bubbleMenuProps} editor={currentEditor}>
+        <BubbleMenu
+          pluginKey={editorBubbleKey}
+          shouldShow={shouldShowEditorBubble}
+          {...rest}
+          options={menuOptions}
+          editor={currentEditor}
+        >
           {children}
         </BubbleMenu>
       </div>

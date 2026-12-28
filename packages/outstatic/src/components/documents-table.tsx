@@ -20,6 +20,8 @@ import { OstDocument } from '@/types/public'
 import { useGetDocuments } from '@/utils/hooks/use-get-documents'
 import { useOutstatic } from '@/utils/hooks/use-outstatic'
 import {
+  documentTableFeatures,
+  type DocumentTableFeatures,
   publishedAtAccessor,
   publishedAtSortingFn,
   statusSortingFn
@@ -33,12 +35,9 @@ import {
   ColumnDef,
   ColumnFiltersState,
   SortingState,
-  VisibilityState,
+  ColumnVisibilityState,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getSortedRowModel,
-  useReactTable
+  useTable
 } from '@tanstack/react-table'
 import { sentenceCase } from 'change-case'
 import cookies from 'js-cookie'
@@ -85,10 +84,9 @@ const renderCellValue = (value: unknown): ReactNode => {
 const readInitialVisibility = (
   columnIds: string[],
   cookieKey: string
-): VisibilityState => {
+): ColumnVisibilityState => {
   const stored = JSON.parse(cookies.get(cookieKey) || 'null') as
-    | { value: string }[]
-    | null
+    { value: string }[] | null
   const visible = new Set(
     stored ? stored.map((c) => c.value) : columnIds.slice(0, 5)
   )
@@ -96,7 +94,7 @@ const readInitialVisibility = (
 }
 
 const persistVisibility = (
-  visibility: VisibilityState,
+  visibility: ColumnVisibilityState,
   columnIds: string[],
   cookieKey: string
 ) => {
@@ -126,7 +124,8 @@ export const DocumentsTable = () => {
 
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
 
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+  const [columnVisibility, setColumnVisibility] =
+    useState<ColumnVisibilityState>({})
 
   useLayoutEffect(
     () => {
@@ -148,18 +147,18 @@ export const DocumentsTable = () => {
     [columnIdsKey, cookieKey]
   )
 
-  const columns = useMemo<ColumnDef<DocumentRow>[]>(
+  const columns = useMemo<ColumnDef<DocumentTableFeatures, DocumentRow>[]>(
     () =>
       allColumnIds.map((id) => ({
         id,
         ...(id === 'publishedAt'
           ? {
               accessorFn: publishedAtAccessor,
-              sortingFn: publishedAtSortingFn
+              sortFn: publishedAtSortingFn
             }
           : { accessorKey: id }),
         enableHiding: true,
-        ...(id === 'status' && { sortingFn: statusSortingFn }),
+        ...(id === 'status' && { sortFn: statusSortingFn }),
         header: ({ column }) => {
           const sorted = column.getIsSorted()
           return (
@@ -208,7 +207,8 @@ export const DocumentsTable = () => {
     [columnIdsKey]
   )
 
-  const table = useReactTable({
+  const table = useTable({
+    features: documentTableFeatures,
     data: documents,
     columns,
     state: { sorting, columnVisibility, columnFilters },
@@ -220,10 +220,7 @@ export const DocumentsTable = () => {
         persistVisibility(next, allColumnIds, cookieKey)
         return next
       })
-    },
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel()
+    }
   })
 
   const titleColumn = table.getColumn('title')

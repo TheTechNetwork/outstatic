@@ -52,8 +52,7 @@ export function createGraphQLInterceptor(
         // Extract variables and headers from arguments
         const variables = variablesAndRequestHeaders[0] as V | undefined
         const requestHeaders = variablesAndRequestHeaders[1] as
-          | HeadersInit
-          | undefined
+          HeadersInit | undefined
 
         // Merge current headers with request headers
         const headers = {

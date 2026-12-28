@@ -232,7 +232,9 @@ export const useTipTap = ({ ...rhfMethods }) => {
     ],
     editorProps: TiptapEditorProps,
     onUpdate,
-    immediatelyRender: false
+    immediatelyRender: false,
+    // The menus read the current selection and formatting while rendering
+    shouldRerenderOnTransaction: true
   })
 
   useEffect(() => {

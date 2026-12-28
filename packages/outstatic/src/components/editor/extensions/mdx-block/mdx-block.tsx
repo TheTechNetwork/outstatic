@@ -1,5 +1,7 @@
 import { mergeAttributes, Node } from '@tiptap/core'
-import CodeBlockLowlight from '@tiptap/extension-code-block-lowlight'
+import CodeBlockLowlight, {
+  type CodeBlockLowlightOptions
+} from '@tiptap/extension-code-block-lowlight'
 import { NodeSelection, Plugin, PluginKey } from '@tiptap/pm/state'
 import { ReactNodeViewRenderer } from '@tiptap/react'
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model'
@@ -125,7 +127,7 @@ export const MdxBlock = CodeBlockLowlight.extend({
 
   addOptions() {
     return {
-      ...this.parent?.(),
+      ...(this.parent?.() as CodeBlockLowlightOptions),
       lowlight: plainLowlight,
       defaultLanguage: 'mdx'
     }

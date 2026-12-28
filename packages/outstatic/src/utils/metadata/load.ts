@@ -5,6 +5,8 @@ import sift, { Query } from 'sift'
 import { firstBy } from 'thenby'
 import { FindAPI, OutstaticSchema, Projection } from './types'
 
+type ThenBy = ReturnType<typeof firstBy<any>>
+
 const CONTENT_PATH = join(
   process.cwd(),
   process.env.OST_CONTENT_PATH || 'outstatic/content'
@@ -34,14 +36,14 @@ export const load = async <TSchema extends {} = {}>() => {
       let lmt: undefined | number = undefined
       const api: FindAPI<OutstaticSchema<TSchema>, TProjection> = {
         sort: (sort) => {
-          const applyKeys = (obj: Record<string, number>, tb: IThenBy<any>) => {
+          const applyKeys = (obj: Record<string, number>, tb: ThenBy) => {
             let next = tb
             for (const [s, dir] of Object.entries(obj)) {
               next = next.thenBy(s, { direction: dir >= 0 ? 'asc' : 'desc' })
             }
             return next
           }
-          const applyString = (s: string, tb: IThenBy<any>) => {
+          const applyString = (s: string, tb: ThenBy) => {
             return tb.thenBy(s)
           }
 

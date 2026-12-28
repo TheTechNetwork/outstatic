@@ -91,7 +91,7 @@ const applyRequiredForSubField = (
 
       const result = schema.safeParse(val)
       if (!result.success) {
-        result.error.issues.forEach((issue) => ctx.addIssue(issue))
+        result.error.issues.forEach((issue) => ctx.addIssue({ ...issue }))
       }
     })
   }
@@ -218,7 +218,7 @@ export const convertSchemaToZod = (customFields: {
 
           const result = buildObjectSchema(field.fields).safeParse(val)
           if (!result.success) {
-            result.error.issues.forEach((issue) => ctx.addIssue(issue))
+            result.error.issues.forEach((issue) => ctx.addIssue({ ...issue }))
           }
         })
       } else {

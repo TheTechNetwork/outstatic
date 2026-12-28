@@ -3,15 +3,16 @@ import CodeBlockLowlight from '@tiptap/extension-code-block-lowlight'
 import Highlight from '@tiptap/extension-highlight'
 import HorizontalRule from '@tiptap/extension-horizontal-rule'
 import Image from '@tiptap/extension-image'
-import Table from '@tiptap/extension-table'
+import { Table } from '@tiptap/extension-table'
 import TableCell from '@tiptap/extension-table-cell'
 import TableHeader from '@tiptap/extension-table-header'
 import TableRow from '@tiptap/extension-table-row'
 import TiptapUnderline from '@tiptap/extension-underline'
+import type { Fragment, Node } from '@tiptap/pm/model'
 import { ReactNodeViewRenderer } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { common, createLowlight } from 'lowlight'
-import { Markdown } from 'tiptap-markdown'
+import { Markdown, type MarkdownStorage } from 'tiptap-markdown'
 import GlobalDragHandle from 'tiptap-extension-global-drag-handle'
 import CodeBlock from '@/components/editor/extensions/code-block'
 import { createSlashCommand } from '@/components/editor/extensions/slash-command'
@@ -27,6 +28,14 @@ import {
 } from '@/components/editor/extensions/mdx-block'
 import { cn } from '@/utils/ui'
 import { Block } from '@/utils/metadata/types'
+
+declare module '@tiptap/core' {
+  interface Storage {
+    markdown: MarkdownStorage & {
+      serializer: { serialize: (content: Fragment | Node) => string }
+    }
+  }
+}
 
 export type TiptapExtensionsOptions = {
   onShowUpgradeDialog: UpgradeDialogHandler
@@ -63,6 +72,11 @@ export const getTiptapExtensions = (options: TiptapExtensionsOptions) =>
         }
       },
       codeBlock: false,
+      // Configured below, so keep StarterKit from registering them twice.
+      link: false,
+      underline: false,
+      // Leave the document as written instead of appending an empty paragraph.
+      trailingNode: false,
       code: {
         HTMLAttributes: {
           class:

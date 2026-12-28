@@ -46,7 +46,7 @@ describe('<Sidebar />', () => {
     { title: 'Contact Info', slug: 'contact-info' }
   ]
 
-  const fetchMock = jest.fn(() =>
+  const fetchMock = jest.fn((..._args: Parameters<typeof fetch>) =>
     Promise.resolve({
       json: () =>
         Promise.resolve({
@@ -241,19 +241,25 @@ describe('<Sidebar />', () => {
     })
 
     it('shows a badge when a newer version is available', async () => {
-      fetchMock.mockResolvedValueOnce({
-        ok: true,
-        json: () =>
-          Promise.resolve({
-            currentVersion: OUTSTATIC_VERSION,
-            latestVersion: '9.0.0',
-            updateAvailable: true
-          })
-      } as Response)
+      const defaultFetch = fetchMock.getMockImplementation()!
+      fetchMock.mockImplementation((input, init) =>
+        String(input).includes('/version?')
+          ? Promise.resolve({
+              ok: true,
+              json: () =>
+                Promise.resolve({
+                  currentVersion: OUTSTATIC_VERSION,
+                  latestVersion: '9.0.0',
+                  updateAvailable: true
+                })
+            } as Response)
+          : defaultFetch(input, init)
+      )
 
       await renderSidebar()
 
       expect(await screen.findByText('New version')).toBeInTheDocument()
+      fetchMock.mockImplementation(defaultFetch)
     })
 
     it('does not check or render a version on hosted instances', async () => {
@@ -262,7 +268,10 @@ describe('<Sidebar />', () => {
       expect(
         screen.queryByText(`v${OUTSTATIC_VERSION}`)
       ).not.toBeInTheDocument()
-      expect(fetchMock).not.toHaveBeenCalled()
+      expect(fetchMock).not.toHaveBeenCalledWith(
+        expect.stringContaining('/version?'),
+        expect.anything()
+      )
     })
   })
 

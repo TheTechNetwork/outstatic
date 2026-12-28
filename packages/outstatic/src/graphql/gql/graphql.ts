@@ -4459,8 +4459,7 @@ export type CreatedIssueContributionEdge = {
 
 /** Represents either a issue the viewer can access or a restricted contribution. */
 export type CreatedIssueOrRestrictedContribution =
-  | CreatedIssueContribution
-  | RestrictedContribution
+  CreatedIssueContribution | RestrictedContribution
 
 /** Represents the contribution a user made on GitHub by opening a pull request. */
 export type CreatedPullRequestContribution = Contribution & {
@@ -4504,8 +4503,7 @@ export type CreatedPullRequestContributionEdge = {
 
 /** Represents either a pull request the viewer can access or a restricted contribution. */
 export type CreatedPullRequestOrRestrictedContribution =
-  | CreatedPullRequestContribution
-  | RestrictedContribution
+  CreatedPullRequestContribution | RestrictedContribution
 
 /** Represents the contribution a user made by leaving a review on a pull request. */
 export type CreatedPullRequestReviewContribution = Contribution & {
@@ -4593,8 +4591,7 @@ export type CreatedRepositoryContributionEdge = {
 
 /** Represents either a repository the viewer can access or a restricted contribution. */
 export type CreatedRepositoryOrRestrictedContribution =
-  | CreatedRepositoryContribution
-  | RestrictedContribution
+  CreatedRepositoryContribution | RestrictedContribution
 
 /** Represents a mention made by one issue or pull request to another. */
 export type CrossReferencedEvent = Node &
@@ -16929,9 +16926,7 @@ export type ProjectV2FieldCommon = {
 
 /** Configurations for project fields. */
 export type ProjectV2FieldConfiguration =
-  | ProjectV2Field
-  | ProjectV2IterationField
-  | ProjectV2SingleSelectField
+  ProjectV2Field | ProjectV2IterationField | ProjectV2SingleSelectField
 
 /** The connection type for ProjectV2FieldConfiguration. */
 export type ProjectV2FieldConfigurationConnection = {
@@ -30730,9 +30725,7 @@ export type CollectionsQuery = {
   repository?: {
     id: string
     object?:
-      | { entries?: Array<{ name: string; type: string }> | null }
-      | {}
-      | null
+      { entries?: Array<{ name: string; type: string }> | null } | {} | null
   } | null
 }
 
@@ -30827,9 +30820,7 @@ export type OidQuery = {
     id: string
     ref?: {
       target?:
-        | { history: { nodes?: Array<{ oid: any } | null> | null } }
-        | {}
-        | null
+        { history: { nodes?: Array<{ oid: any } | null> | null } } | {} | null
     } | null
   } | null
 }

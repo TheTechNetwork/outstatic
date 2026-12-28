@@ -3,22 +3,10 @@
  */
 
 export type DataType =
-  | 'string'
-  | 'number'
-  | 'array'
-  | 'boolean'
-  | 'date'
-  | 'image'
-  | 'object'
+  'string' | 'number' | 'array' | 'boolean' | 'date' | 'image' | 'object'
 
 export type ArrayItemType =
-  | 'String'
-  | 'Text'
-  | 'Number'
-  | 'Boolean'
-  | 'Date'
-  | 'Image'
-  | 'Object'
+  'String' | 'Text' | 'Number' | 'Boolean' | 'Date' | 'Image' | 'Object'
 
 export interface SchemaSubField {
   title: string

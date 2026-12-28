@@ -18,12 +18,7 @@ import { OUTSTATIC_APP_URL } from '@/utils/constants'
 import { Button } from '../shadcn/button'
 
 export type UpgradeFeature =
-  | 'team'
-  | 'api-keys'
-  | 'ai'
-  | 'save'
-  | 'demo'
-  | 'content-setup'
+  'team' | 'api-keys' | 'ai' | 'save' | 'demo' | 'content-setup'
 
 const headline: Record<UpgradeFeature, string> = {
   team: 'Sorry, only with Pro',

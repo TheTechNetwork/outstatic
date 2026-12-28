@@ -509,7 +509,7 @@ const RawMdxBlockView = ({
             {highlightedCode}
           </code>
         ) : (
-          <NodeViewContent
+          <NodeViewContent<'code'>
             as="code"
             aria-invalid={isInvalid}
             aria-label="MDX block content"

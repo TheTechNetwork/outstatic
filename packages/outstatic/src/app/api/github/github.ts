@@ -11,7 +11,7 @@ const GitHubRestRequestSchema = z.object({
   endpoint: z.string().optional(), // Made optional to support path-based routing
   method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']).default('GET'),
   body: z.any().optional(),
-  headers: z.record(z.string()).optional()
+  headers: z.record(z.string(), z.string()).optional()
 })
 
 type GitHubRestRequest = z.infer<typeof GitHubRestRequestSchema>
@@ -189,7 +189,7 @@ async function handleGitHubRequest(
       return NextResponse.json(
         {
           error: 'Validation failed',
-          details: error.errors
+          details: error.issues
         },
         { status: 400 }
       )

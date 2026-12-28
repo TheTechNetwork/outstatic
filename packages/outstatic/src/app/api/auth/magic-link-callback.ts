@@ -86,7 +86,7 @@ export default async function GET(request: NextRequest) {
   } catch (error) {
     // Handle Zod validation errors
     if (error instanceof ZodError) {
-      console.error('Magic link callback validation error:', error.errors)
+      console.error('Magic link callback validation error:', error.issues)
       return NextResponse.redirect(
         new URL(`${dashboardPath}?error=invalid_data`, request.url)
       )

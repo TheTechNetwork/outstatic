@@ -1,26 +1,25 @@
-import { graphql } from 'msw'
+import { HttpResponse } from 'msw'
+import { graphql } from 'msw/graphql'
+
+const github = graphql.link('https://api.github.com/graphql')
 
 export const handlers = [
   // Collections query. Use the owner to determine the possible response
   // to get from GitHub's API
-  graphql.query('Collections', (req, res, ctx) => {
-    const { owner } = req.variables
+  github.query('Collections', ({ variables }) => {
+    const { owner } = variables
 
     if (owner === 'msw::collections::not-implemented') {
-      return res(
-        ctx.errors([
-          {
-            message: 'MSW - Not implemented'
-          }
-        ])
-      )
+      return HttpResponse.json({
+        errors: [{ message: 'MSW - Not implemented' }]
+      })
     }
 
     // happy path, return a set of collections
     // https://docs.github.com/en/graphql/overview/explorer
     // {"owner": "avitorio", "name": "outstatic", "contentPath": "main:examples/blog/outstatic/content"}
-    return res(
-      ctx.data({
+    return HttpResponse.json({
+      data: {
         repository: {
           id: 'R_kgDzID1vsA',
           object: {
@@ -41,7 +40,7 @@ export const handlers = [
             ]
           }
         }
-      })
-    )
+      }
+    })
   })
 ]

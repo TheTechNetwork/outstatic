@@ -1,5 +1,27 @@
 import type { OstDocument } from '@/types/public'
-import type { Row } from '@tanstack/react-table'
+import {
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createFilteredRowModel,
+  createSortedRowModel,
+  filterFns,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  type Row
+} from '@tanstack/react-table'
+
+export const documentTableFeatures = tableFeatures({
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  filterFns,
+  sortFns
+})
+
+export type DocumentTableFeatures = typeof documentTableFeatures
 
 export function publishedAtSortTime(value: unknown): number {
   if (value == null || value === '' || value === 0) return 0
@@ -18,8 +40,8 @@ export const publishedAtAccessor = <
 }
 
 export function publishedAtSortingFn<TData extends Record<string, unknown>>(
-  rowA: Row<TData>,
-  rowB: Row<TData>,
+  rowA: Row<DocumentTableFeatures, TData>,
+  rowB: Row<DocumentTableFeatures, TData>,
   columnId: string
 ): number {
   return (
@@ -31,8 +53,8 @@ export function publishedAtSortingFn<TData extends Record<string, unknown>>(
 type StatusSortable = Pick<OstDocument, 'status' | 'title'>
 
 export function statusSortingFn<TData extends StatusSortable>(
-  rowA: Row<TData>,
-  rowB: Row<TData>
+  rowA: Row<DocumentTableFeatures, TData>,
+  rowB: Row<DocumentTableFeatures, TData>
 ): number {
   const a = rowA.original
   const b = rowB.original

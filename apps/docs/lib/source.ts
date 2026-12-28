@@ -1,12 +1,28 @@
-import { docs } from 'collections/server'
+import { defineDocs } from 'fumadocs-mdx/macro'
 import { loader } from 'fumadocs-core/source'
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons'
+import { metaSchema, pageSchema } from 'fumadocs-core/source/schema'
 import {
   docsBaseRoute,
   docsContentRoute,
   docsImageRoute,
   docsRoute
 } from './shared'
+
+// You can customize Zod schemas for frontmatter and `meta.json` here
+// see https://fumadocs.dev/docs/mdx/collections
+export const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    schema: pageSchema,
+    postprocess: {
+      includeProcessedMarkdown: true
+    }
+  },
+  meta: {
+    schema: metaSchema
+  }
+})
 
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({

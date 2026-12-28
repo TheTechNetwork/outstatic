@@ -28,11 +28,7 @@ export type FieldSchemaType = {
 } | null
 
 export type FieldSchemaCommitAction =
-  | 'add'
-  | 'edit'
-  | 'delete'
-  | 'reorder'
-  | 'settings'
+  'add' | 'edit' | 'delete' | 'reorder' | 'settings'
 
 export const isFieldsOnlyModeEnabled = (settings?: FieldSchemaSettings) =>
   settings?.fieldsOnlyMode === true || settings?.disableBlockEditor === true
